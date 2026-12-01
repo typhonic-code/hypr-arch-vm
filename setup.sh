@@ -97,6 +97,8 @@ configs=(
     hypr/shortcut-help.py
     systemd/user/hypr-arch-wallpaper.service
     waybar/config.jsonc
+    waybar/power.xml
+    waybar/power-menu.sh
     waybar/style.css
     kitty/kitty.conf
     Kvantum/kvantum.kvconfig
