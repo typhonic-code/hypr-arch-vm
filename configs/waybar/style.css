@@ -43,3 +43,25 @@ window#waybar {
 #tray, #network, #pulseaudio, #battery, #cpu {
     padding: 0 5px;
 }
+
+menu.power-menu {
+    background: #20251d;
+    border: 1px solid #596849;
+    padding: 4px;
+}
+
+menu.power-menu > menuitem {
+    background: transparent;
+    color: @main-fg;
+    padding: 5px 10px;
+}
+
+menu.power-menu > menuitem:hover {
+    background: @main-bg;
+    color: #ebdbb2;
+}
+
+menu.power-menu separator {
+    background: #596849;
+    min-height: 1px;
+}

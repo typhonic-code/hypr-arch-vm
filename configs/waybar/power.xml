@@ -3,6 +3,7 @@
 <interface>
 
     <object class="GtkMenu" id="menu">
+        <style><class name="power-menu"/></style>
 
         <child>
             <object class="GtkMenuItem" id="lock">
@@ -42,6 +43,7 @@
 
                 <child type="submenu">
                     <object class="GtkMenu">
+                        <style><class name="power-menu"/></style>
                         <child>
                             <object class="GtkMenuItem" id="shutdown-now">
                                 <property name="label">󰚦  Shutdown Now</property>
@@ -66,6 +68,7 @@
 
                 <child type="submenu">
                     <object class="GtkMenu">
+                        <style><class name="power-menu"/></style>
                         <child>
                             <object class="GtkMenuItem" id="reboot-now">
                                 <property name="label">󰜉  Reboot</property>

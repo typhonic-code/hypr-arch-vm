@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 set -eu
 
-actions=('󰍁  Lock' '󰍃  Log out' '󰏦  Suspend' '󰚦  Shut down' '󰒲  Hibernate' '󰜉  Restart')
-choice=$(printf '%s\n' "${actions[@]}" | rofi -dmenu -no-custom -format i -p Power \
-    -theme-str 'window { width: 88%; } mainbox { children: [ listview ]; } listview { columns: 6; lines: 1; } element { padding: 2em 0; } element-text { horizontal-align: 0.5; }') || exit 0
+rofi_dir=${XDG_CONFIG_HOME:-$HOME/.config}/rofi
+actions=('Lock' 'Log out' 'Suspend' 'Shut down' 'Hibernate' 'Restart')
+icons=(lock logout suspend shutdown hibernate reboot)
+choice=$(
+    for i in "${!actions[@]}"; do
+        printf '%s\0icon\x1f%s\n' "${actions[i]}" "$rofi_dir/power-icons/${icons[i]}.png"
+    done | rofi -dmenu -show-icons -no-custom -format i -p Power -theme "$rofi_dir/power.rasi"
+) || exit 0
 case $choice in
     0) exec "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" lock ;;
     1) exec hyprctl dispatch 'hl.dsp.exit()' ;;

@@ -1,0 +1,24 @@
+* {
+    background-color: transparent;
+    text-color: #b5cc97;
+}
+window {
+    width: 88%;
+    background-color: #20251d;
+    border: 1px;
+    border-color: #596849;
+    border-radius: 8px;
+}
+mainbox { children: [ listview ]; padding: 8px; }
+listview { columns: 6; lines: 1; spacing: 0px; }
+element {
+    orientation: vertical;
+    children: [ element-icon, element-text ];
+    spacing: 0.8em;
+    padding: 2em 0;
+    border-radius: 0px;
+    background-color: #475437;
+}
+element selected { background-color: #668f31; text-color: #10170c; }
+element-icon { size: 3em; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; text-color: inherit; }

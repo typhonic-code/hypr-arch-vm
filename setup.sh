@@ -107,6 +107,8 @@ configs=(
     rofi/launcher-wall.jpg
     rofi/launcher.rasi
     rofi/theme.rasi
+    rofi/power-icons/{lock,logout,suspend,shutdown,hibernate,reboot}.png
+    rofi/power.rasi
     rofi/config.rasi
     dunst/dunstrc.d/50-gruvbox-retro.conf
     zsh/interactive.zsh
