@@ -170,6 +170,19 @@ tar -xzf "$repo_dir/themes/Icon_Gruvbox.tar.gz" -C "$icon_dir" \
     --no-same-owner --no-same-permissions Gruvbox-Plus-Dark
 gsettings set org.gnome.desktop.interface icon-theme Gruvbox-Plus-Dark
 kwriteconfig6 --file kdeglobals --group Icons --key Theme Gruvbox-Plus-Dark
+# Dolphin reads KDE color roles for file labels and panels alongside its Qt style.
+set_kde_colors() {
+    local group="Colors:$1"
+    kwriteconfig6 --file kdeglobals --group "$group" --key BackgroundNormal "$2"
+    kwriteconfig6 --file kdeglobals --group "$group" --key BackgroundAlternate "$3"
+    kwriteconfig6 --file kdeglobals --group "$group" --key ForegroundNormal "$4"
+    kwriteconfig6 --file kdeglobals --group "$group" --key ForegroundInactive "$5"
+}
+set_kde_colors View      40,40,40  50,48,47 235,219,178 189,174,147
+set_kde_colors Window    35,35,35  40,40,40 235,219,178 189,174,147
+set_kde_colors Button    46,46,46  60,56,54 235,219,178 189,174,147
+set_kde_colors Selection 52,94,96  52,94,96 251,241,199 235,219,178
+
 gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 
