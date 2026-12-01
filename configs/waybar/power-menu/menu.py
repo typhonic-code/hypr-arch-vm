@@ -26,12 +26,13 @@ def main():
     pointer = display.get_default_seat().get_pointer()
     _, x, y = pointer.get_position()
     monitor = display.get_monitor_at_point(x, y)
-    logical_height = monitor.get_geometry().height
+    geometry = monitor.get_geometry()
+    logical_height = geometry.height
     height = logical_height * monitor.get_scale_factor()
     rounding = 3  # Matches decoration.rounding in hyprland.lua.
     assets = Path(__file__).resolve().parent
     css = Template((assets / "style.css").read_text()).substitute(
-        icon_dir=(assets / "icons").as_uri(), fntSize=max(1, height // 50),
+        icon_dir=(assets / "icons").as_uri(), fntSize=max(1, min(height // 50, geometry.width // 64)),
         mgn=int(logical_height * .28), hvr=int(logical_height * .23),
         active_rad=rounding * 5, button_rad=rounding * 8,
     )
@@ -60,6 +61,10 @@ def main():
 
     shortcuts = {}
     row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, homogeneous=True)
+    # Give the whole strip an inset so the edge tiles have the same usable width.
+    inset = min(int(logical_height * .28), geometry.width // 12)
+    row.set_margin_start(inset)
+    row.set_margin_end(inset)
     for name, label, key, command in actions:
         button = Gtk.Button(label=label)
         button.set_name(name)
@@ -78,6 +83,17 @@ def main():
             return False
         return True
 
+    def background_press(widget, event):
+        target = Gtk.get_event_widget(event)
+        if event.button != Gdk.BUTTON_PRIMARY or (
+            target is not None and target.get_ancestor(Gtk.Button) is not None
+        ):
+            return False
+        widget.destroy()
+        return True
+
+    window.add_events(Gdk.EventMask.BUTTON_PRESS_MASK)
+    window.connect("button-press-event", background_press)
     window.connect("key-press-event", key_press)
     window.connect("destroy", lambda *_: Gtk.main_quit())
     window.add(row)
