@@ -5,6 +5,7 @@ qt6-declarative
 qt6-5compat
 qt6-svg
 kitty
+ttf-firacode-nerd
 waybar
 nwg-displays
 brightnessctl
@@ -19,6 +20,11 @@ xdg-desktop-portal-gtk
 hyprpolkitagent
 ttf-dejavu
 noto-fonts-emoji
+
+# GTK application appearance
+glib2
+dconf
+gsettings-desktop-schemas
 
 # Screenshots and color picking
 grim

@@ -52,6 +52,14 @@ For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages
 
 Setup installs Zsh and sets it as the login shell for the account running the script. Sign out and back in, open Kitty, and run `echo "$SHELL"` to verify it.
 
+Kitty uses **FiraCode Nerd Font Mono** for both terminal text and prompt symbols. After setup, open a new Kitty window and run `fc-match 'FiraCode Nerd Font Mono'` to verify the font match.
+
+The configuration step links the official **Gruvbox Rainbow** preset to `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) and backs up an existing file before replacing it. A Zsh session with Starship enabled uses this preset by default. Edit `configs/starship.toml` to customize the colors or modules. [Gruvbox Rainbow preset](https://starship.rs/presets/gruvbox-rainbow)
+
+The starter Zsh prompt shows the last two parts of your current directory. Its prompt mark turns red when a command fails. Setup adds one source line to your interactive `.zshrc` and respects an existing custom prompt. A fresh shell gets tab completion and a persistent history of 10,000 entries.
+
+Type **`y`** to browse folders in Yazi, or **`y ~/Downloads`** to start somewhere specific. Press **`q`** to return to Zsh in the folder you were browsing. Press **`Q`** to keep your original shell directory. Open a new Zsh terminal after setup to try it. [Yazi’s shell integration](https://yazi-rs.github.io/docs/quick-start/#shell-wrapper)
+
 Use one package name per line. Blank lines and lines starting with `#` are ignored. The installer uses `--needed` to skip installed, up-to-date packages. An empty AUR list skips the AUR install entirely. With entries in the list, setup uses your existing `yay` or builds `yay-bin` with `makepkg -si` as your regular user. Respond to the package review and installation prompts. If setup stops, it prints the block name and the command to rerun after resolving the error.
 
 The installer links desktop settings from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
@@ -61,6 +69,15 @@ Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look f
 ### Gruvbox Retro
 
 The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Wofi uses the upstream Rofi colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
+
+Setup also installs HyDE’s GTK 3 and GTK 4 styles in your user data directory under the name `Gruvbox-Retro-hypr-arch-vm`. It selects that theme for GTK apps such as `pavucontrol` and sets the desktop color preference to `prefer-dark` for apps that provide their own dark palette. Close and reopen the mixer after running setup. To check the active preferences, run:
+
+```sh
+gsettings get org.gnome.desktop.interface gtk-theme
+gsettings get org.gnome.desktop.interface color-scheme
+```
+
+The bundled archive comes from HyDE’s Gruvbox Retro theme. [Original GTK archive](https://github.com/HyDE-Project/hyde-themes/blob/a00ab7d183c877152c997fdac5d877a38dea30f1/Source/Gtk_GruvboxRetro.tar.gz)
 
 Press **Super+Shift+W** to browse wallpaper previews in Wofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
 

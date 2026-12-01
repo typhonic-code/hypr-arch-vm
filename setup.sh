@@ -101,6 +101,8 @@ configs=(
     kitty/kitty.conf
     wofi/style.css
     dunst/dunstrc.d/50-gruvbox-retro.conf
+    zsh/interactive.zsh
+    starship.toml
 )
 for relative in "${configs[@]}"; do
     if [[ ! -f $repo_dir/configs/$relative ]]; then
@@ -145,6 +147,16 @@ if [[ -L $old_wallpaper && $(readlink -- "$old_wallpaper") == "$repo_dir/configs
 fi
 systemctl --user daemon-reload
 
+printf '  Applying HyDE’s Gruvbox Retro theme to GTK apps and setting the dark color preference.\n'
+gtk_theme=Gruvbox-Retro-hypr-arch-vm
+gtk_theme_dir=${XDG_DATA_HOME:-"$HOME/.local/share"}/themes/$gtk_theme
+mkdir -p -- "$gtk_theme_dir"
+tar -xzf "$repo_dir/themes/Gtk_GruvboxRetro.tar.gz" -C "$gtk_theme_dir" \
+    --strip-components=1 --no-same-owner --no-same-permissions \
+    Gruvbox-Retro/gtk-3.0 Gruvbox-Retro/gtk-4.0
+gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+
 step "Graphical login" "Installing HyDE’s Corners greeter with Gruvbox Retro colors and enabling SDDM."
 theme_dir=/usr/share/sddm/themes/gruvbox-retro
 theme_source=$repo_dir/sddm/gruvbox-retro
@@ -163,6 +175,17 @@ step "Environment packages" "Installing personal applications and tools with pac
 install_list environment-packages.txt sudo pacman -S
 
 step "Login shell" "Checking the login shell for your desktop account."
+if command -v zsh >/dev/null; then
+    # .zshenv can set ZDOTDIR without exporting it to this Bash process.
+    zsh_dir=$(zsh -c 'print -rn -- "${ZDOTDIR:-$HOME}"')
+    mkdir -p -- "$zsh_dir"
+    zsh_rc=$zsh_dir/.zshrc
+    shell_hook='[[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/interactive.zsh" ]] && source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/interactive.zsh"'
+    if [[ ! -f $zsh_rc ]] || ! grep -Fxq -- "$shell_hook" "$zsh_rc"; then
+        printf '\n%s\n' "$shell_hook" >> "$zsh_rc"
+        printf '  Enabled the Zsh defaults and Yazi shortcut in %s.\n' "$zsh_rc"
+    fi
+fi
 desktop_user=$(id -un)
 login_shell=$(getent passwd "$desktop_user" | cut -d: -f7)
 if [[ -x /usr/bin/zsh && $login_shell != /usr/bin/zsh && $login_shell != /bin/zsh ]]; then
