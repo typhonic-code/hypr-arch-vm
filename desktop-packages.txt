@@ -1,7 +1,11 @@
 hyprland
+hyprlock
 sddm
 kitty
 waybar
+wireplumber
+pipewire-pulse
+ttf-nerd-fonts-symbols-mono
 swaybg
 wofi
 dunst

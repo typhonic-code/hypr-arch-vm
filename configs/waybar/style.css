@@ -1,39 +1,45 @@
-/* To enable blur please make sure alpha is greater than 0 */
+/* Gruvbox Retro palette, with the three rounded groups from Hyprdots 16. */
 @define-color bar-bg rgba(0, 0, 0, 0.1);
-
 @define-color main-bg #475437;
 @define-color main-fg #b5cc97;
-
 @define-color wb-act-bg #668f31;
 @define-color wb-act-fg #c2d89c;
-
 @define-color wb-hvr-bg #c6eb6f;
-@define-color wb-hvr-fg #c0fc47;
+
 window#waybar {
     background: @bar-bg;
     color: @main-fg;
-    font-family: "DejaVu Sans", sans-serif;
+    font-family: "DejaVu Sans", "Symbols Nerd Font Mono", sans-serif;
+    font-size: 13px;
 }
 
-#workspaces, #network, #clock {
+#left, #center, #right {
     background: @main-bg;
-    border-radius: 3px;
-    margin: 3px;
-    padding: 0 8px;
+    border-radius: 10pt;
+    margin: 3px 8px;
+    padding: 0 5px;
 }
 
-#workspaces button {
+#workspaces button, #taskbar button {
     background: transparent;
     color: @main-fg;
-    border-radius: 3px;
+    border: none;
+    border-radius: 10pt;
+    padding: 0 5px;
+    min-height: 22px;
 }
 
-#workspaces button.active {
+#workspaces button.active, #taskbar button.active {
     background: @wb-act-bg;
     color: @wb-act-fg;
 }
 
-#workspaces button:hover {
+#workspaces button:hover, #taskbar button:hover {
     background: @wb-hvr-bg;
     color: @main-bg;
+}
+
+#idle_inhibitor, #clock, #custom-lock, #privacy, #backlight,
+#tray, #network, #pulseaudio, #battery, #cpu {
+    padding: 0 5px;
 }

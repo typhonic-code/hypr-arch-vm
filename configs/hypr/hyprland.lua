@@ -32,6 +32,7 @@ hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("wofi --show drun"))
 hl.bind("SUPER + A", hl.dsp.exec_cmd("wofi --show drun"))
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" pick]]))
+hl.bind("SUPER + L", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" lock]]))
 hl.bind("SUPER + SHIFT + Q", hl.dsp.window.close())
 hl.bind("SUPER + SHIFT + E", hl.dsp.exit())
 

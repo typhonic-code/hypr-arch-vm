@@ -6,13 +6,17 @@ state_dir=${XDG_STATE_HOME:-"$HOME/.local/state"}/hypr-arch-vm
 selection=$state_dir/wallpaper
 
 case ${1:-} in
-    show)
+    show|lock)
         name=wall.jpg
         if [[ -r $selection ]]; then
             IFS= read -r saved < "$selection" || saved=''
             if [[ $saved != */* && -f $wallpapers/$saved ]]; then
                 name=$saved
             fi
+        fi
+        if [[ $1 == lock ]]; then
+            export GRUVBOX_LOCK_WALLPAPER="$wallpapers/$name"
+            exec hyprlock
         fi
         exec swaybg -m fill -i "$wallpapers/$name"
         ;;
@@ -36,5 +40,5 @@ case ${1:-} in
             fi
         done
         ;;
-    *) echo 'Usage: wallpaper.sh {show|pick}' >&2; exit 2 ;;
+    *) echo 'Usage: wallpaper.sh {show|pick|lock}' >&2; exit 2 ;;
 esac

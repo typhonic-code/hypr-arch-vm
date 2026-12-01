@@ -29,7 +29,16 @@ cd ~/src/hypr-arch-vm
 ./setup.sh
 ```
 
-The default run upgrades Arch, sets up the desktop and SDDM, then installs your personal environment. Edit the package lists to choose what each section installs.
+The default run has six numbered blocks. Run `./setup.sh --help` to see the install options.
+
+1. Upgrade Arch and install the desktop packages.
+2. Link the Gruvbox Retro configuration, backing up existing files when needed.
+3. Enable SDDM for graphical login on the next boot.
+4. Install your personal applications and tools.
+5. Set Zsh as your login shell.
+6. Install the packages in your AUR list.
+
+Edit the package lists to choose what each section installs.
 
 | Package list | Contents |
 | --- | --- |
@@ -40,7 +49,9 @@ The default run upgrades Arch, sets up the desktop and SDDM, then installs your 
 
 For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
 
-Use one package name per line. Blank lines and lines starting with `#` are ignored. The installer uses `--needed` to skip installed, up-to-date packages. It uses your existing `yay` or builds `yay-bin` with `makepkg -si` as your regular user. Respond to the package review and installation prompts. If a transaction fails, resolve the reported error and rerun the same command.
+Setup installs Zsh and sets it as the login shell for the account running the script. Sign out and back in, open Kitty, and run `echo "$SHELL"` to verify it.
+
+Use one package name per line. Blank lines and lines starting with `#` are ignored. The installer uses `--needed` to skip installed, up-to-date packages. An empty AUR list skips the AUR install entirely. With entries in the list, setup uses your existing `yay` or builds `yay-bin` with `makepkg -si` as your regular user. Respond to the package review and installation prompts. If setup stops, it prints the block name and the command to rerun after resolving the error.
 
 The installer links desktop settings from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
 
@@ -51,6 +62,12 @@ Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look f
 The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Wofi uses the upstream Rofi colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
 
 Press **Super+Shift+W** to browse wallpaper previews in Wofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
+
+### Waybar and screen lock
+
+The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
+
+Press **Super+L** or click the padlock to lock the session immediately. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
 
 ### Workspace shortcuts
 

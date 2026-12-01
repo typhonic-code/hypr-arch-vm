@@ -22,6 +22,7 @@ gcr
 gcr-4
 
 # Development and terminal tools
+zsh
 podman
 podman-compose
 pyenv

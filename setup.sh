@@ -2,7 +2,12 @@
 set -euo pipefail
 
 with_nvidia=false
-if (( $# == 1 )) && [[ $1 == --nvidia ]]; then
+if (( $# == 1 )) && [[ $1 == --help || $1 == -h ]]; then
+    printf '%s\n' 'Usage: ./setup.sh [--nvidia]' \
+        'Installs the Hyprland desktop and personal environment for the current user.' \
+        '  --nvidia  Also install CUDA, cuDNN, and the Ollama CUDA backend.'
+    exit 0
+elif (( $# == 1 )) && [[ $1 == --nvidia ]]; then
     with_nvidia=true
 elif (( $# )); then
     echo "Usage: ./setup.sh [--nvidia]" >&2
@@ -19,13 +24,26 @@ config_dir=${XDG_CONFIG_HOME:-"$HOME/.config"}
 state_dir=${XDG_STATE_HOME:-"$HOME/.local/state"}/hypr-arch-vm
 backup_dir=
 step_number=0
-step_count=5
+current_step="Starting setup"
+retry_command="./setup.sh"
+step_count=6
 if [[ $with_nvidia == true ]]; then
-    step_count=6
+    step_count=7
+    retry_command+=" --nvidia"
 fi
+
+report_exit() {
+    local status=$?
+    if (( status != 0 )); then
+        printf '\nSetup stopped during "%s" (exit %d). Check the error above, then rerun %s.\n' \
+            "$current_step" "$status" "$retry_command" >&2
+    fi
+}
+trap report_exit EXIT
 
 step() {
     local heading=$1 detail=$2 color='' reset=''
+    current_step=$heading
     step_number=$((step_number + 1))
     if [[ -t 1 && ${TERM:-dumb} != dumb && -z ${NO_COLOR:-} ]]; then
         color=$'\e[1;36m'
@@ -45,9 +63,16 @@ install_list() {
         [[ -z $package || $package == \#* ]] && continue
         packages+=("$package")
     done < "$repo_dir/$list"
-    if (( ${#packages[@]} )); then
-        "$@" --needed "${packages[@]}"
+    if (( ${#packages[@]} == 0 )); then
+        printf '  %s is empty. Skipping this package group.\n' "$list"
+        return
     fi
+    printf '  %s lists %d packages.\n' "$list" "${#packages[@]}"
+    if [[ $1 == yay ]] && ! command -v yay >/dev/null; then
+        echo "  Building yay-bin from the AUR with makepkg."
+        bootstrap_yay
+    fi
+    "$@" --needed "${packages[@]}"
 }
 
 bootstrap_yay() (
@@ -63,8 +88,25 @@ step "Desktop packages" "Upgrading Arch and installing the desktop packages with
 install_list desktop-packages.txt sudo pacman -Syu
 
 step "Desktop configuration" "Applying the Gruvbox Retro desktop settings in $config_dir."
-for relative in hypr/hyprland.lua hypr/wallpaper.sh systemd/user/hypr-arch-wallpaper.service waybar/config.jsonc waybar/style.css \
-    kitty/kitty.conf wofi/style.css dunst/dunstrc.d/50-gruvbox-retro.conf; do
+configs=(
+    hypr/hyprland.lua
+    hypr/hyprlock.conf
+    hypr/wallpaper.sh
+    systemd/user/hypr-arch-wallpaper.service
+    waybar/config.jsonc
+    waybar/style.css
+    kitty/kitty.conf
+    wofi/style.css
+    dunst/dunstrc.d/50-gruvbox-retro.conf
+)
+for relative in "${configs[@]}"; do
+    if [[ ! -f $repo_dir/configs/$relative ]]; then
+        echo "Missing config in checkout: $repo_dir/configs/$relative" >&2
+        exit 1
+    fi
+done
+linked=0
+for relative in "${configs[@]}"; do
     source_file=$repo_dir/configs/$relative
     target=$config_dir/$relative
     mkdir -p -- "$(dirname -- "$target")"
@@ -85,7 +127,9 @@ for relative in hypr/hyprland.lua hypr/wallpaper.sh systemd/user/hypr-arch-wallp
         cp -a -- "$target" "$backup_dir/$relative"
     fi
     ln -sfnT -- "$source_file" "$target"
+    linked=$((linked + 1))
 done
+printf '  Linked %d files. %d already in place.\n' "$linked" "$((${#configs[@]} - linked))"
 old_wallpaper=$config_dir/hypr/gruvbox-retro.jpg
 if [[ -L $old_wallpaper && $(readlink -- "$old_wallpaper") == "$repo_dir/configs/hypr/gruvbox-retro.jpg" ]]; then
     unlink -- "$old_wallpaper"
@@ -98,11 +142,19 @@ sudo systemctl enable sddm.service
 step "Environment packages" "Installing personal applications and tools with pacman."
 install_list environment-packages.txt sudo pacman -S
 
-step "AUR packages" "Installing the environment's AUR packages with yay."
-if ! command -v yay >/dev/null; then
-    echo "Building yay-bin from the AUR with makepkg."
-    bootstrap_yay
+step "Login shell" "Checking the login shell for your desktop account."
+desktop_user=$(id -un)
+login_shell=$(getent passwd "$desktop_user" | cut -d: -f7)
+if [[ -x /usr/bin/zsh && $login_shell != /usr/bin/zsh && $login_shell != /bin/zsh ]]; then
+    printf 'Setting Zsh as the login shell for %s.\n' "$desktop_user"
+    sudo chsh -s /usr/bin/zsh "$desktop_user"
+elif [[ $login_shell == /usr/bin/zsh || $login_shell == /bin/zsh ]]; then
+    printf '  %s already uses Zsh.\n' "$desktop_user"
+else
+    printf '  Zsh is unavailable. Current shell for %s: %s\n' "$desktop_user" "$login_shell"
 fi
+
+step "AUR packages" "Installing the environment's AUR packages with yay."
 install_list environment-aur-packages.txt yay -S
 
 if [[ $with_nvidia == true ]]; then
@@ -110,3 +162,4 @@ if [[ $with_nvidia == true ]]; then
     install_list nvidia-packages.txt sudo pacman -S
 fi
 printf '\nSetup complete. Reboot and select Hyprland in SDDM.\n'
+printf '  Super+T  Terminal    Super+A  Applications    Super+L  Lock\n'

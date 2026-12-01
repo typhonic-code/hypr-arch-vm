@@ -1,14 +1,58 @@
 {
     "layer": "top",
     "position": "top",
-    "modules-left": ["hyprland/workspaces"],
-    "modules-right": ["network", "clock"],
-    "network": {
-        "format-ethernet": "{ifname}",
-        "format-wifi": "{essid}",
-        "format-disconnected": "Offline"
+    "reload_style_on_change": true,
+    "modules-left": ["group/left"],
+    "modules-center": ["group/center"],
+    "modules-right": ["group/right"],
+    "group/left": {
+        "orientation": "horizontal",
+        "modules": ["hyprland/workspaces", "wlr/taskbar"]
+    },
+    "group/center": {
+        "orientation": "horizontal",
+        "modules": ["idle_inhibitor", "clock", "custom/lock"]
+    },
+    "group/right": {
+        "orientation": "horizontal",
+        "modules": ["privacy", "backlight", "tray", "network", "pulseaudio", "battery", "cpu"]
+    },
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 16,
+        "tooltip-format": "{title}",
+        "on-click": "activate"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {"activated": "", "deactivated": ""},
+        "tooltip-format-activated": "Idle inhibitor on",
+        "tooltip-format-deactivated": "Idle inhibitor off"
     },
     "clock": {
-        "format": "{:%a %H:%M}"
-    }
+        "format": "{:%a %H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y}"
+    },
+    "custom/lock": {
+        "format": "",
+        "tooltip-format": "Lock screen (Super+L)",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh\" lock"
+    },
+    "backlight": {"format": " {percent}%"},
+    "tray": {"spacing": 5, "icon-size": 16},
+    "network": {
+        "format-ethernet": "",
+        "format-wifi": "",
+        "format-disconnected": "Offline",
+        "tooltip-format": "{ifname} {ipaddr}"
+    },
+    "pulseaudio": {
+        "format": " {volume}%",
+        "format-muted": "󰖁",
+        "tooltip-format": "{desc}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+    "battery": {"format": " {capacity}%", "format-charging": " {capacity}%"},
+    "cpu": {"format": " {usage}%"}
 }
