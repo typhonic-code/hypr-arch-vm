@@ -101,7 +101,7 @@ The next graphical login uses the new theme. If a previous SDDM customization st
 
 The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
 
-The far-right power button follows HyDE layout 11. Left-click for a row of six session actions in Rofi, or right-click for HyDE’s compact menu with shutdown and reboot submenus. Press **Esc** to cancel. Hibernate and reboot to UEFI depend on machine support.
+The far-right power button follows HyDE layout 11. Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with shutdown and reboot submenus. Press **Esc** to cancel. Hibernate and reboot to UEFI depend on machine support.
 
 Press **Super+L** or click the padlock to lock the session immediately. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
 
@@ -147,6 +147,8 @@ Right-click the Waybar speaker for **PulseAudio Volume Control** (`pavucontrol`)
 Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network status to edit connections. Use **Bluetooth Manager** (Blueman) to pair devices. In virt-manager, pass a Bluetooth adapter through to the guest before pairing. Check `bluetoothctl list` for a visible controller.
 
 **Super+E** opens Dolphin. Ark handles archives and Dolphin can preview media files. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
+
+If Dolphin’s text is difficult to read, leave Dolphin open and run `./scripts/check-dolphin-theme.sh` from the checkout in Kitty. It checks the KDE palette, Kvantum theme, and running Dolphin environment and saves a shareable text report in your home folder.
 
 ### Update an existing checkout
 
