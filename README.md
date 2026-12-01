@@ -29,9 +29,13 @@ cd ~/src/hypr-arch-vm
 ./setup.sh
 ```
 
-The script upgrades the Arch system, installs the packages in `desktop-packages.txt`, and enables SDDM for the next boot. It links the Hyprland and Waybar files from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
+The script upgrades the Arch system, installs the packages in `desktop-packages.txt`, and enables SDDM for the next boot. It links the desktop settings and wallpaper from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
 
-Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+Space**, type **Kitty**, and press Enter to open a terminal through Wofi. **Super+Q** also opens Kitty directly. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
+Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+A** or **Super+Space** to open Wofi, type **Kitty**, and press Enter. To open Kitty directly, press **Super+T** or **Super+Q**. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
+
+### Gruvbox Retro
+
+The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and `wall.jpg` wallpaper. Wofi uses the upstream Rofi colors, and Dunst uses the same palette for notifications. The wallpaper starts with the Hyprland session through `swaybg`. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
 
 ### Workspace shortcuts
 

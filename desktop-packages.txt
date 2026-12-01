@@ -2,6 +2,7 @@ hyprland
 sddm
 kitty
 waybar
+swaybg
 wofi
 dunst
 xdg-desktop-portal-hyprland
