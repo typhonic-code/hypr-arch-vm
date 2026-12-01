@@ -92,6 +92,15 @@ for key, direction in pairs({XF86MonBrightnessUp = "up", XF86MonBrightnessDown =
     hl.bind(key, hl.dsp.exec_cmd(command), {description = "Brightness " .. direction, repeating = true, locked = true})
 end
 
+for key, direction in pairs({Left = "l", Right = "r", Up = "u", Down = "d"}) do
+    bind("SUPER + " .. key, hl.dsp.focus({direction = direction}), "Focus window " .. key:lower())
+    bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({direction = direction}), "Move window " .. key:lower())
+end
+
+bind("SUPER + S", hl.dsp.workspace.toggle_special(), "Show or hide scratchpad")
+bind("SUPER + SHIFT + S", hl.dsp.window.move({workspace = "special"}), "Move window to scratchpad and follow")
+bind("SUPER + ALT + S", hl.dsp.window.move({workspace = "special", follow = false}), "Send window to scratchpad without following")
+
 -- HyDE's number-row shortcuts use 0 for workspace 10.
 for workspace = 1, 10 do
     local key = tostring(workspace % 10)

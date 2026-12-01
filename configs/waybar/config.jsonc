@@ -31,7 +31,7 @@
     },
     "clock": {
         "format": "{:%a %H:%M}",
-        "tooltip-format": "{:%A, %d %B %Y}"
+        "tooltip-format": "{:%A, %d %B %Y}\n<tt>{calendar}</tt>"
     },
     "custom/lock": {
         "format": "",

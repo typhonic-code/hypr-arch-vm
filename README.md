@@ -105,17 +105,19 @@ The next graphical login uses the new theme. If a previous SDDM customization st
 
 ### Waybar and screen lock
 
-The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
+The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. Hover over the clock to see the full date and a calendar for the current month. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
 
 The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with a shutdown action and reboot options. Click the empty area around the tiles or press **Esc** to dismiss the overlay. Hibernate and reboot to UEFI depend on machine support.
 
 Press **Super+L** or click the padlock to lock the session immediately. Hypridle also requests a lock before suspend or hibernation. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
 
-### Workspace shortcuts
+### Window and workspace shortcuts
 
 Press **Super+/** or click the keyboard beside the Waybar clock to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Rofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
 
-These shortcuts use the top number row. Keys **1–9** select workspaces 1–9, and **0** selects workspace 10.
+Use **Super+Arrow** to focus a neighboring window and **Super+Shift+Arrow** to move the focused tile in that direction.
+
+The workspace shortcuts below use the top number row. Keys **1–9** select workspaces 1–9, and **0** selects workspace 10.
 
 | Shortcut | Action |
 | --- | --- |
@@ -124,6 +126,8 @@ These shortcuts use the top number row. Keys **1–9** select workspaces 1–9, 
 | **Super+Alt+number** | Send the focused window there and stay on the current workspace |
 
 Try **Super+Q** to open Kitty, **Super+Shift+2** to take it to workspace 2, then **Super+1** to return. [HyDE’s upstream bindings](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/key_binds.lua)
+
+Use **Super+Shift+S** to move the focused window to the scratchpad and follow it. Use **Super+Alt+S** to send it there and stay on your current workspace. Press **Super+S** on any workspace to show or hide the scratchpad. [HyDE’s scratchpad bindings](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hypr/lua/key_binds.lua#L344-L350)
 
 ### Displays and brightness
 
