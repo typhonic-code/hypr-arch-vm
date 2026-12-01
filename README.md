@@ -29,14 +29,15 @@ cd ~/src/hypr-arch-vm
 ./setup.sh
 ```
 
-The default run has six numbered blocks. Run `./setup.sh --help` to see the install options.
+The default run has seven numbered blocks. Run `./setup.sh --help` to see the install options.
 
 1. Upgrade Arch and install the desktop packages.
 2. Link the Gruvbox Retro configuration, backing up existing files when needed.
 3. Install the Gruvbox Retro greeter and enable SDDM for graphical login on the next boot.
-4. Install your personal applications and tools.
-5. Set Zsh as your login shell.
-6. Install the packages in your AUR list.
+4. Enable NetworkManager and the BlueZ Bluetooth service.
+5. Install your personal applications and tools.
+6. Set Zsh as your login shell.
+7. Install the packages in your AUR list.
 
 Edit the package lists to choose what each section installs.
 
@@ -101,14 +102,28 @@ Open **Displays Settings** from Wofi or press **Super+Shift+D**. Arrange the out
 
 On hardware with a backlight, use the brightness keys or scroll over Waybar’s sun indicator. Click the indicator to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
 
-### Bluetooth on future machines
+### Screenshots and colors
 
-On a machine with a Bluetooth adapter, run the following and use `bluetoothctl list` to check that the controller appears. For a VM, skip this step unless you pass an adapter through to the guest.
+| Shortcut | Action |
+| --- | --- |
+| **Super+P** | Drag to capture a region |
+| **Super+Ctrl+P** | Freeze the screen, then select a region |
+| **Super+Alt+P** | Capture the focused monitor |
+| **Print** | Capture all monitors |
+| **Super+Shift+Print** | Select a region and open Satty to annotate, save, or copy it |
+| **Super+Shift+P** | Pick a pixel and copy its hex color |
 
-```sh
-sudo pacman -S --needed bluez bluez-utils
-sudo systemctl enable --now bluetooth.service
-```
+Regular captures save a PNG in the **Screenshots** folder under your Pictures directory and copy it to the clipboard. **Esc** cancels region selection. [HyDE screenshot workflow](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/screenshot.sh)
+
+### Audio and media
+
+Right-click the Waybar speaker for **PulseAudio Volume Control** (`pavucontrol`) to route individual apps, choose outputs, and set microphone levels. Left-click toggles mute and scrolling adjusts volume. Following HyDE, **F10/F11/F12** mute, lower, and raise volume. The speaker and microphone keys also work. Playback keys control compatible media players through `playerctl`.
+
+### Network, Bluetooth, and drives
+
+Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network status to edit connections. Use **Bluetooth Manager** (Blueman) to pair devices. In virt-manager, pass a Bluetooth adapter through to the guest before pairing. Check `bluetoothctl list` for a visible controller.
+
+**Super+E** opens Dolphin. Ark handles archives and Dolphin can preview media files. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
 
 ### Update an existing checkout
 

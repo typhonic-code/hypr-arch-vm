@@ -26,9 +26,9 @@ backup_dir=
 step_number=0
 current_step="Starting setup"
 retry_command="./setup.sh"
-step_count=6
+step_count=7
 if [[ $with_nvidia == true ]]; then
-    step_count=7
+    step_count=8
     retry_command+=" --nvidia"
 fi
 
@@ -93,6 +93,7 @@ configs=(
     hypr/hyprlock.conf
     hypr/wallpaper.sh
     hypr/brightness.sh
+    hypr/screenshot.sh
     hypr/shortcut-help.py
     systemd/user/hypr-arch-wallpaper.service
     waybar/config.jsonc
@@ -154,6 +155,9 @@ sudo install -m 0644 "$theme_source"/{Main.qml,metadata.desktop,theme.conf,LICEN
     "$repo_dir/configs/hypr/wallpapers/misty_forest.jpg" "$theme_dir/"
 sudo install -Dm644 "$repo_dir/sddm/90-hypr-arch-vm.conf" /etc/sddm.conf.d/90-hypr-arch-vm.conf
 sudo systemctl enable sddm.service
+
+step "Network and Bluetooth" "Enabling NetworkManager and BlueZ for the desktop applets."
+sudo systemctl enable --now NetworkManager.service bluetooth.service
 
 step "Environment packages" "Installing personal applications and tools with pacman."
 install_list environment-packages.txt sudo pacman -S

@@ -19,3 +19,34 @@ xdg-desktop-portal-gtk
 hyprpolkitagent
 ttf-dejavu
 noto-fonts-emoji
+
+# Screenshots and color picking
+grim
+slurp
+satty
+hyprpicker
+wl-clipboard
+xdg-user-dirs
+libnotify
+
+# Sound and media
+pavucontrol
+pamixer
+playerctl
+
+# Networking and Bluetooth
+networkmanager
+network-manager-applet
+nm-connection-editor
+bluez
+bluez-utils
+blueman
+
+# File manager, archives, previews and removable media
+dolphin
+ark
+unzip
+kio-extras
+ffmpegthumbs
+udiskie
+udisks2

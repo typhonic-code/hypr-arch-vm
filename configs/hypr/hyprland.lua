@@ -36,6 +36,9 @@ hl.layer_rule({name = "retro-waybar-blur", match = {namespace = "waybar"}, blur 
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
+    hl.exec_cmd("nm-applet --indicator")
+    hl.exec_cmd("blueman-applet")
+    hl.exec_cmd("udiskie --no-automount --smart-tray --appindicator --file-manager dolphin")
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprpolkitagent.service hypr-arch-wallpaper.service")
 end)
 
@@ -54,6 +57,28 @@ bind("SUPER + SHIFT + E", hl.dsp.exit(), "Exit session")
 
 bind("SUPER + slash", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/shortcut-help.py"]]), "Show keyboard shortcuts")
 bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("nwg-displays"), "Open display settings")
+bind("SUPER + E", hl.dsp.exec_cmd("dolphin"), "Open file manager")
+
+local capture = [["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/screenshot.sh" ]]
+bind("SUPER + P", hl.dsp.exec_cmd(capture .. "region"), "Capture a region to file and clipboard")
+bind("SUPER + CTRL + P", hl.dsp.exec_cmd(capture .. "freeze"), "Freeze screen and capture a region")
+bind("SUPER + ALT + P", hl.dsp.exec_cmd(capture .. "output"), "Capture focused monitor")
+bind("Print", hl.dsp.exec_cmd(capture .. "all"), "Capture all monitors")
+bind("SUPER + SHIFT + Print", hl.dsp.exec_cmd(capture .. "annotate"), "Annotate a region in Satty")
+bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -an"), "Pick and copy a color")
+
+local function media(keys, command, description, repeating)
+    for _, key in ipairs(keys) do
+        hl.bind(key, hl.dsp.exec_cmd(command), {description = description, locked = true, repeating = repeating or false})
+    end
+end
+media({"XF86AudioMute", "F10"}, "pamixer --toggle-mute", "Mute or unmute speakers")
+media({"XF86AudioLowerVolume", "F11"}, "pamixer --decrease 5", "Lower volume", true)
+media({"XF86AudioRaiseVolume", "F12"}, "pamixer --increase 5", "Raise volume", true)
+media({"XF86AudioMicMute"}, "pamixer --default-source --toggle-mute", "Mute or unmute microphone")
+media({"XF86AudioPlay", "XF86AudioPause"}, "playerctl play-pause", "Play or pause media")
+media({"XF86AudioNext"}, "playerctl next", "Next track")
+media({"XF86AudioPrev"}, "playerctl previous", "Previous track")
 
 -- Match HyDE's brightness keys, including repeat and use on the lock screen.
 for key, direction in pairs({XF86MonBrightnessUp = "up", XF86MonBrightnessDown = "down"}) do

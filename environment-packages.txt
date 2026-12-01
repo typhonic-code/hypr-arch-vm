@@ -71,6 +71,4 @@ openbsd-netcat
 # Wayland utilities
 ydotool
 wtype
-wl-clipboard
-libnotify
 gtk4-layer-shell

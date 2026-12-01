@@ -54,13 +54,15 @@
         "format-ethernet": "",
         "format-wifi": "",
         "format-disconnected": "Offline",
-        "tooltip-format": "{ifname} {ipaddr}"
+        "tooltip-format": "{ifname} {ipaddr}\nClick to edit connections",
+        "on-click": "nm-connection-editor"
     },
     "pulseaudio": {
         "format": " {volume}%",
         "format-muted": "󰖁",
-        "tooltip-format": "{desc}",
+        "tooltip-format": "{desc}\nClick to mute · Right-click for mixer",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol",
         "scroll-step": 5
     },
     "battery": {"format": " {capacity}%", "format-charging": " {capacity}%"},
