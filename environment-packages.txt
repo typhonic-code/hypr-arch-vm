@@ -1,0 +1,75 @@
+# Command-line utilities
+curl
+wget
+nano
+htop
+7zip
+whois
+keychain
+inetutils
+
+# Network tools
+nmap
+openssh
+ufw
+
+# Passwords and keyrings
+keepassxc
+gnome-keyring
+libsecret
+seahorse
+gcr
+gcr-4
+
+# Development and terminal tools
+podman
+podman-compose
+pyenv
+neovim
+tmux
+yazi
+android-file-transfer
+azure-cli
+ollama
+
+# Desktop applications
+vivaldi
+thunderbird
+qbittorrent
+element-desktop
+drawio-desktop
+
+# Proton VPN
+proton-vpn-gtk-app
+proton-vpn-cli
+proton-vpn-daemon
+python-proton-vpn-api-core
+
+# Media, documents and disks
+mpv
+imv
+zathura
+loupe
+okular
+libreoffice-fresh
+partitionmanager
+
+# Audio
+sof-firmware
+alsa-utils
+pipewire-alsa
+
+# Virtualization and networking
+qemu-base
+virt-manager
+virt-viewer
+dnsmasq
+vde2
+openbsd-netcat
+
+# Wayland utilities
+ydotool
+wtype
+wl-clipboard
+libnotify
+gtk4-layer-shell

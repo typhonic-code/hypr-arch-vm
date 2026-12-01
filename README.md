@@ -18,7 +18,7 @@ sudo systemctl enable ufw.service
 sudo ufw status
 ```
 
-## Phase 1 — Install the desktop
+## Phase 1 — Install the desktop and personal environment
 
 From your regular user account:
 
@@ -29,7 +29,20 @@ cd ~/src/hypr-arch-vm
 ./setup.sh
 ```
 
-The script upgrades the Arch system, installs the packages in `desktop-packages.txt`, and enables SDDM for the next boot. It links the desktop settings and wallpaper from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
+The default run upgrades Arch, sets up the desktop and SDDM, then installs your personal environment. Edit the package lists to choose what each section installs.
+
+| Package list | Contents |
+| --- | --- |
+| `desktop-packages.txt` | Hyprland, Waybar, and the packages used by the desktop config |
+| `environment-packages.txt` | Personal applications and tools from the official Arch repositories |
+| `environment-aur-packages.txt` | Visual Studio Code and bridge-utils from the AUR |
+| `nvidia-packages.txt` | CUDA, cuDNN, and the Ollama CUDA backend |
+
+For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
+
+Use one package name per line. Blank lines and lines starting with `#` are ignored. The installer uses `--needed` to skip installed, up-to-date packages. It uses your existing `yay` or builds `yay-bin` with `makepkg -si` as your regular user. Respond to the package review and installation prompts. If a transaction fails, resolve the reported error and rerun the same command.
+
+The installer links desktop settings from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
 
 Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+A** or **Super+Space** to open Wofi, type **Kitty**, and press Enter. To open Kitty directly, press **Super+T** or **Super+Q**. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
 

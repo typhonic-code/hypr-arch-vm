@@ -1,0 +1,4 @@
+# NVIDIA compute packages for ./setup.sh --nvidia
+cuda
+cudnn
+ollama-cuda
