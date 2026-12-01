@@ -49,8 +49,7 @@
             "logout": "hyprctl dispatch 'hl.dsp.exit()'",
             "suspend": "systemctl suspend",
             "hibernate": "systemctl hibernate",
-            "shutdown-now": "shutdown now",
-            "shutdown-wait": "systemctl poweroff",
+            "shutdown": "systemctl poweroff",
             "reboot-now": "systemctl reboot",
             "reboot-firmware": "systemctl reboot --firmware-setup"
         }

@@ -30,14 +30,18 @@ for _, filename in ipairs({"monitors.lua", "workspaces.lua"}) do
     local file = io.open(path, "r")
     if file then
         file:close()
-        dofile(path)
+        local ok, err = pcall(dofile, path)
+        if not ok then
+            print("Failed to load " .. path .. ": " .. tostring(err))
+        end
     end
 end
 
 hl.layer_rule({name = "retro-waybar-blur", match = {namespace = "waybar"}, blur = true})
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
+    hl.exec_cmd([[waybar -c "${XDG_CONFIG_HOME:-$HOME/.config}/waybar/config.jsonc"]])
+    hl.exec_cmd("hypridle")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("udiskie --no-automount --smart-tray --appindicator --file-manager thunar")

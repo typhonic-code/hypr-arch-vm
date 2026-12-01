@@ -2,6 +2,8 @@
 
 A personal Hyprland desktop for Arch Linux. Start with a minimal Arch install, then use this checkout to install and configure the desktop.
 
+In virt-manager, choose **Virtio** video with **3D acceleration** and enable **OpenGL** on the display before installing Arch. GPU passthrough also provides accelerated graphics.
+
 ## Phase 0 — Install Arch
 
 In `archinstall`, choose the **Minimal** profile, **NetworkManager** for networking, and **PipeWire** for audio. Create a regular user with sudo access. Enter these additional packages:
@@ -10,13 +12,15 @@ In `archinstall`, choose the **Minimal** profile, **NetworkManager** for network
 git kitty nano base-devel ufw
 ```
 
-After reboot, sign in at the console and run `nmcli device status`. Check that your network interface shows as connected. If you use SSH to access this machine, allow your SSH port before enabling the firewall (`sudo ufw allow OpenSSH` for the standard port).
+After reboot, sign in at the console and run `nmcli device status`. Check that your network interface shows as connected. If you use SSH to access this machine, run `sudo ufw allow 22/tcp` before enabling the firewall. Substitute your configured TCP port if it differs and check that the command succeeds.
 
 ```sh
 sudo ufw enable
 sudo systemctl enable ufw.service
 sudo ufw status
 ```
+
+If connected over SSH, open a second SSH connection to verify access before closing the first.
 
 ## Phase 1 — Install the desktop and personal environment
 
@@ -103,9 +107,9 @@ The next graphical login uses the new theme. If a previous SDDM customization st
 
 The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
 
-The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with shutdown and reboot submenus. Click the empty area around the tiles or press **Esc** to dismiss the overlay. Hibernate and reboot to UEFI depend on machine support.
+The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with a shutdown action and reboot options. Click the empty area around the tiles or press **Esc** to dismiss the overlay. Hibernate and reboot to UEFI depend on machine support.
 
-Press **Super+L** or click the padlock to lock the session immediately. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
+Press **Super+L** or click the padlock to lock the session immediately. Hypridle also requests a lock before suspend or hibernation. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
 
 ### Workspace shortcuts
 

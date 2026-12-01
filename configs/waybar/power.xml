@@ -37,27 +37,8 @@
 
 
         <child>
-            <object class="GtkMenuItem" id="shutdown_sub">
-                <property name="label">󰚦  Shutdown</property>
-
-
-                <child type="submenu">
-                    <object class="GtkMenu">
-                        <style><class name="power-menu"/></style>
-                        <child>
-                            <object class="GtkMenuItem" id="shutdown-now">
-                                <property name="label">󰚦  Shutdown Now</property>
-                            </object>
-                        </child>
-                        <child>
-                            <object class="GtkMenuItem" id="shutdown-wait">
-                                <property name="label">󰚦  Shutdown (wait)</property>
-                            </object>
-                        </child>
-                    </object>
-                </child>
-
-
+            <object class="GtkMenuItem" id="shutdown">
+                <property name="label">󰚦  Shut down</property>
             </object>
         </child>
 

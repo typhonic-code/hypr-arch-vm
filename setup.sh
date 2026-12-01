@@ -91,6 +91,7 @@ step "Desktop configuration" "Applying the Gruvbox Retro desktop settings in $co
 configs=(
     hypr/hyprland.lua
     hypr/hyprlock.conf
+    hypr/hypridle.conf
     hypr/wallpaper.sh
     hypr/brightness.sh
     hypr/screenshot.sh
