@@ -72,7 +72,7 @@ The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, 
 
 Setup installs HyDE’s bundled `Gruvbox-Plus-Dark` icons for GTK apps and KDE apps such as Dolphin. Rofi’s app launcher uses `Tela-circle-dracula` from the official Arch Extra package `tela-circle-icon-theme-dracula`.
 
-The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list. Hyprland selects the bundled HyDE Gruvbox Retro Kvantum theme for Qt 5 and Qt 6 widget applications, including Dolphin. Log out and back in after setup to apply the Qt session setting.
+The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list. Hyprland selects the bundled HyDE Gruvbox Retro Kvantum theme for Qt 5 and Qt 6 widget applications, including Dolphin. For Qt 6, setup selects Kvantum in qt6ct and applies the bundled gruvbox-retro color scheme. Log out and back in after setup to apply the Qt session settings.
 
 Setup also installs HyDE’s GTK 3 and GTK 4 styles in your user data directory under the name `Gruvbox-Retro-hypr-arch-vm`. It selects that theme for GTK apps such as `pavucontrol` and sets the desktop color preference to `prefer-dark` for apps that provide their own dark palette. Close and reopen the mixer after running setup. To check the active preferences, run:
 

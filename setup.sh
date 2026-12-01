@@ -101,6 +101,7 @@ configs=(
     waybar/power-menu.sh
     waybar/style.css
     kitty/kitty.conf
+    qt6ct/colors/gruvbox-retro.conf
     Kvantum/kvantum.kvconfig
     Kvantum/GruvboxRetro/GruvboxRetro.kvconfig
     Kvantum/GruvboxRetro/GruvboxRetro.svg
@@ -173,6 +174,12 @@ mkdir -p -- "$icon_dir"
 tar -xzf "$repo_dir/themes/Icon_Gruvbox.tar.gz" -C "$icon_dir" \
     --no-same-owner --no-same-permissions Gruvbox-Plus-Dark
 gsettings set org.gnome.desktop.interface icon-theme Gruvbox-Plus-Dark
+# qt6ct reads an absolute palette path from its Appearance settings.
+qt6ct_config=$config_dir/qt6ct/qt6ct.conf
+kwriteconfig6 --file "$qt6ct_config" --group Appearance --key style kvantum
+kwriteconfig6 --file "$qt6ct_config" --group Appearance --key color_scheme_path "$config_dir/qt6ct/colors/gruvbox-retro.conf"
+kwriteconfig6 --file "$qt6ct_config" --group Appearance --key custom_palette true
+kwriteconfig6 --file "$qt6ct_config" --group Appearance --key icon_theme Gruvbox-Plus-Dark
 kwriteconfig6 --file kdeglobals --group Icons --key Theme Gruvbox-Plus-Dark
 # Dolphin reads KDE color roles for file labels and panels alongside its Qt style.
 set_kde_colors() {

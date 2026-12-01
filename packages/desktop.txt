@@ -25,6 +25,7 @@ noto-fonts-emoji
 kconfig
 kvantum
 kvantum-qt5
+qt6ct
 tela-circle-icon-theme-dracula
 glib2
 dconf
