@@ -12,6 +12,7 @@
 // Config //
 configuration {
     modi:                        "drun,filebrowser,window,run";
+    icon-theme:                  "Tela-circle-dracula";
     show-icons:                  true;
     display-drun:                " ";
     display-run:                 " ";

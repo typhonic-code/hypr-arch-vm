@@ -2,3 +2,4 @@
 cuda
 cudnn
 ollama-cuda
+nvidia-container-toolkit

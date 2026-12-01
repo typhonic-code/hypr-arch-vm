@@ -5,7 +5,7 @@ with_nvidia=false
 if (( $# == 1 )) && [[ $1 == --help || $1 == -h ]]; then
     printf '%s\n' 'Usage: ./setup.sh [--nvidia]' \
         'Installs the Hyprland desktop and personal environment for the current user.' \
-        '  --nvidia  Also install CUDA, cuDNN, and the Ollama CUDA backend.'
+        '  --nvidia  Also install CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit.'
     exit 0
 elif (( $# == 1 )) && [[ $1 == --nvidia ]]; then
     with_nvidia=true
@@ -164,6 +164,12 @@ mkdir -p -- "$gtk_theme_dir"
 tar -xzf "$repo_dir/themes/Gtk_GruvboxRetro.tar.gz" -C "$gtk_theme_dir" \
     --strip-components=1 --no-same-owner --no-same-permissions \
     Gruvbox-Retro/gtk-3.0 Gruvbox-Retro/gtk-4.0
+icon_dir=${XDG_DATA_HOME:-"$HOME/.local/share"}/icons
+mkdir -p -- "$icon_dir"
+tar -xzf "$repo_dir/themes/Icon_Gruvbox.tar.gz" -C "$icon_dir" \
+    --no-same-owner --no-same-permissions Gruvbox-Plus-Dark
+gsettings set org.gnome.desktop.interface icon-theme Gruvbox-Plus-Dark
+kwriteconfig6 --file kdeglobals --group Icons --key Theme Gruvbox-Plus-Dark
 gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 
@@ -211,7 +217,7 @@ step "AUR packages" "Installing the environment's AUR packages with yay."
 install_list packages/environment-aur.txt yay -S
 
 if [[ $with_nvidia == true ]]; then
-    step "NVIDIA compute" "Installing CUDA, cuDNN, and the Ollama CUDA backend."
+    step "NVIDIA compute" "Installing CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit."
     install_list packages/nvidia.txt sudo pacman -S
 fi
 printf '\nSetup complete. Reboot and select Hyprland in SDDM.\n'
