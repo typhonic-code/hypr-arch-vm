@@ -99,7 +99,7 @@ configs=(
     waybar/config.jsonc
     waybar/style.css
     kitty/kitty.conf
-    wofi/style.css
+    rofi/config.rasi
     dunst/dunstrc.d/50-gruvbox-retro.conf
     zsh/interactive.zsh
     starship/starship.toml

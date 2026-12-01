@@ -64,11 +64,11 @@ Use one package name per line. Blank lines and lines starting with `#` are ignor
 
 The installer links desktop settings from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
 
-Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+A** or **Super+Space** to open Wofi, type **Kitty**, and press Enter. To open Kitty directly, press **Super+T** or **Super+Q**. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
+Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+A** or **Super+Space** to open Rofi, type **Kitty**, and press Enter. To open Kitty directly, press **Super+T** or **Super+Q**. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
 
 ### Gruvbox Retro
 
-The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Wofi uses the upstream Rofi colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
+The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Rofi uses the Gruvbox Retro colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
 
 Setup also installs HyDE’s GTK 3 and GTK 4 styles in your user data directory under the name `Gruvbox-Retro-hypr-arch-vm`. It selects that theme for GTK apps such as `pavucontrol` and sets the desktop color preference to `prefer-dark` for apps that provide their own dark palette. Close and reopen the mixer after running setup. To check the active preferences, run:
 
@@ -79,7 +79,7 @@ gsettings get org.gnome.desktop.interface color-scheme
 
 The bundled archive comes from HyDE’s Gruvbox Retro theme. [Original GTK archive](https://github.com/HyDE-Project/hyde-themes/blob/a00ab7d183c877152c997fdac5d877a38dea30f1/Source/Gtk_GruvboxRetro.tar.gz)
 
-Press **Super+Shift+W** to browse wallpaper previews in Wofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
+Press **Super+Shift+W** to browse wallpaper previews in Rofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
 
 ### Login screen
 
@@ -101,7 +101,7 @@ Press **Super+L** or click the padlock to lock the session immediately. Hyprlock
 
 ### Workspace shortcuts
 
-Press **Super+/** or click the keyboard beside the Waybar clock to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Wofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
+Press **Super+/** or click the keyboard beside the Waybar clock to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Rofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
 
 These shortcuts use the top number row. Keys **1–9** select workspaces 1–9, and **0** selects workspace 10.
 
@@ -115,7 +115,7 @@ Try **Super+Q** to open Kitty, **Super+Shift+2** to take it to workspace 2, then
 
 ### Displays and brightness
 
-Open **Displays Settings** from Wofi or press **Super+Shift+D**. Arrange the outputs, choose resolution and scale, then apply and confirm the layout. Hyprland loads the machine’s `monitors.lua` and optional `workspaces.lua` from its user config directory. You can change the layout in the VM even when it exposes only one output.
+Open **Displays Settings** from Rofi or press **Super+Shift+D**. Arrange the outputs, choose resolution and scale, then apply and confirm the layout. Hyprland loads the machine’s `monitors.lua` and optional `workspaces.lua` from its user config directory. You can change the layout in the VM even when it exposes only one output.
 
 On hardware with a backlight, use the brightness keys or scroll over Waybar’s sun indicator. Click the indicator to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
 

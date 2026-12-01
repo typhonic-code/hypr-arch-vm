@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Wofi adaptation of HyDE's hint-hyprland.py (GPL-3.0)."""
+"""Read-only Rofi adaptation of HyDE's hint-hyprland.py (GPL-3.0)."""
 import json
 import subprocess
 
@@ -18,5 +18,5 @@ def shortcut_row(bind):
 if __name__ == "__main__":
     binds = json.loads(subprocess.check_output(["hyprctl", "-j", "binds"], text=True))
     rows = [shortcut_row(bind) for bind in binds]
-    subprocess.run(["wofi", "--dmenu", "--prompt", "Keyboard shortcuts"],
+    subprocess.run(["rofi", "-dmenu", "-p", "Keyboard shortcuts"],
                    input="\n".join(rows), text=True, stdout=subprocess.DEVNULL)

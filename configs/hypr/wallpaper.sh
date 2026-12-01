@@ -22,15 +22,15 @@ case ${1:-} in
         ;;
     pick)
         images=("$wallpapers"/*.{jpg,png})
-        rows=()
-        for image in "${images[@]}"; do
-            label=${image##*/}
-            rows+=("img:$image:text:${label%.*}")
-        done
-        choice=$(printf '%s\n' "${rows[@]}" | wofi --dmenu --allow-images \
-            --prompt 'Choose wallpaper' --define image_size=80) || exit 0
-        for i in "${!rows[@]}"; do
-            if [[ $choice == "${rows[i]}" ]]; then
+        choice=$(
+            for image in "${images[@]}"; do
+                label=${image##*/}
+                printf '%s\0icon\x1f%s\n' "${label%.*}" "$image"
+            done | rofi -dmenu -no-custom -format i -p 'Choose wallpaper' \
+                -theme-str 'element-icon { size: 64px; }'
+        ) || exit 0
+        for i in "${!images[@]}"; do
+            if [[ $choice == "$i" ]]; then
                 mkdir -p -- "$state_dir"
                 temp=$(mktemp "$state_dir/wallpaper.XXXXXXXX")
                 printf '%s\n' "${images[i]##*/}" > "$temp"

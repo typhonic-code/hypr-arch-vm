@@ -48,8 +48,8 @@ end
 
 bind("SUPER + Q", hl.dsp.exec_cmd("kitty"), "Open terminal")
 bind("SUPER + T", hl.dsp.exec_cmd("kitty"), "Open terminal")
-bind("SUPER + SPACE", hl.dsp.exec_cmd("wofi --show drun"), "Open app launcher")
-bind("SUPER + A", hl.dsp.exec_cmd("wofi --show drun"), "Open app launcher")
+bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -show drun"), "Open app launcher")
+bind("SUPER + A", hl.dsp.exec_cmd("rofi -show drun"), "Open app launcher")
 bind("SUPER + SHIFT + W", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" pick]]), "Choose wallpaper")
 bind("SUPER + L", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" lock]]), "Lock screen")
 bind("SUPER + SHIFT + Q", hl.dsp.window.close(), "Close focused window")

@@ -13,7 +13,7 @@ wireplumber
 pipewire-pulse
 ttf-nerd-fonts-symbols-mono
 swaybg
-wofi
+rofi
 dunst
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
