@@ -35,7 +35,7 @@ The default run upgrades Arch, sets up the desktop and SDDM, then installs your 
 | --- | --- |
 | `desktop-packages.txt` | Hyprland, Waybar, and the packages used by the desktop config |
 | `environment-packages.txt` | Personal applications and tools from the official Arch repositories |
-| `environment-aur-packages.txt` | Visual Studio Code and bridge-utils from the AUR |
+| `environment-aur-packages.txt` | Visual Studio Code from the AUR |
 | `nvidia-packages.txt` | CUDA, cuDNN, and the Ollama CUDA backend |
 
 For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
