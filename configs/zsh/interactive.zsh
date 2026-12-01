@@ -1,6 +1,10 @@
-# Show the last two directory components. A failed command turns the prompt mark red.
+# Keep any prompt already configured in .zshrc.
 if [[ -z $PROMPT || $PROMPT == '%m%# ' ]]; then
-    PROMPT='%F{green}%2~%f %(?.%F{green}.%F{red})%#%f '
+    if (( $+commands[starship] )); then
+        eval "$(starship init zsh)"
+    else
+        PROMPT='%F{green}%2~%f %(?.%F{green}.%F{red})%#%f '
+    fi
 fi
 
 if (( SAVEHIST == 0 )); then

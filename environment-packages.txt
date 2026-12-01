@@ -23,6 +23,7 @@ gcr-4
 
 # Development and terminal tools
 zsh
+starship
 podman
 podman-compose
 pyenv
