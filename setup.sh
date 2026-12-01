@@ -101,11 +101,10 @@ configs=(
     waybar/power-menu/menu.py
     waybar/style.css
     kitty/kitty.conf
-    color-schemes/GruvboxRetro.colors
-    qt6ct/colors/gruvbox-retro.conf
-    Kvantum/kvantum.kvconfig
     Kvantum/GruvboxRetro/GruvboxRetro.kvconfig
     Kvantum/GruvboxRetro/GruvboxRetro.svg
+    Kvantum/kvantum.kvconfig
+    qt6ct/colors/gruvbox-retro.conf
     rofi/launcher-wall.jpg
     rofi/launcher.rasi
     rofi/theme.rasi
@@ -130,9 +129,6 @@ for relative in "${configs[@]}"; do
         relative=starship.toml
     fi
     target=$config_dir/$relative
-    if [[ $relative == color-schemes/* ]]; then
-        target=${XDG_DATA_HOME:-$HOME/.local/share}/$relative
-    fi
     mkdir -p -- "$(dirname -- "$target")"
     if [[ $source_file -ef $target ]]; then
         continue
@@ -154,6 +150,19 @@ for relative in "${configs[@]}"; do
     linked=$((linked + 1))
 done
 printf '  Linked %d files. %d already in place.\n' "$linked" "$((${#configs[@]} - linked))"
+# Remove only retired theme links created by this checkout.
+retired_configs=(
+    color-schemes/GruvboxRetro.colors
+)
+for relative in "${retired_configs[@]}"; do
+    target=$config_dir/$relative
+    if [[ $relative == color-schemes/* ]]; then
+        target=${XDG_DATA_HOME:-$HOME/.local/share}/$relative
+    fi
+    if [[ -L $target && $(readlink -- "$target") == "$repo_dir/configs/$relative" ]]; then
+        unlink -- "$target"
+    fi
+done
 old_wallpaper=$config_dir/hypr/gruvbox-retro.jpg
 # nwg-displays backs up this file before asking the user to confirm a layout.
 # Give its first change a nonempty default to restore on cancellation.
@@ -179,20 +188,7 @@ tar -xzf "$repo_dir/themes/Icon_Gruvbox.tar.gz" -C "$icon_dir" \
     --no-same-owner --no-same-permissions Gruvbox-Plus-Dark
 gsettings set org.gnome.desktop.interface icon-theme Gruvbox-Plus-Dark
 /usr/bin/python3 "$repo_dir/scripts/qt6ct-settings.py" defaults "$config_dir"
-kwriteconfig6 --file kdeglobals --group Icons --key Theme Gruvbox-Plus-Dark
-# Dolphin reads KDE color roles for file labels and panels alongside its Qt style.
-set_kde_colors() {
-    local group="Colors:$1"
-    kwriteconfig6 --file kdeglobals --group "$group" --key BackgroundNormal "$2"
-    kwriteconfig6 --file kdeglobals --group "$group" --key BackgroundAlternate "$3"
-    kwriteconfig6 --file kdeglobals --group "$group" --key ForegroundNormal "$4"
-    kwriteconfig6 --file kdeglobals --group "$group" --key ForegroundInactive "$5"
-}
-set_kde_colors View      40,40,40  50,48,47 235,219,178 189,174,147
-set_kde_colors Window    35,35,35  40,40,40 235,219,178 189,174,147
-set_kde_colors Button    46,46,46  60,56,54 235,219,178 189,174,147
-set_kde_colors Selection 52,94,96  52,94,96 251,241,199 235,219,178
-
+gio mime inode/directory thunar.desktop
 gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 

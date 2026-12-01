@@ -70,9 +70,11 @@ Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look f
 
 The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Rofi uses the Gruvbox Retro colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
 
-Setup installs HyDE’s bundled `Gruvbox-Plus-Dark` icons for GTK apps and KDE apps such as Dolphin. Rofi’s app launcher uses `Tela-circle-dracula` from the official Arch Extra package `tela-circle-icon-theme-dracula`.
+Setup installs HyDE’s bundled `Gruvbox-Plus-Dark` icons for GTK apps including Thunar. Rofi’s app launcher uses `Tela-circle-dracula` from the official Arch Extra package `tela-circle-icon-theme-dracula`.
 
-The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list. Hyprland selects qt6ct for Qt 6 applications. Setup supplies Kvantum and the gruvbox-retro palette as defaults, and keeps choices you save in qt6ct. Log out and back in after changing the session settings.
+The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list.
+
+Qt 6 widget apps such as Ark and Okular use qt6ct. Setup supplies Kvantum and a Gruvbox palette as defaults and respects saved qt6ct preferences.
 
 Setup also installs HyDE’s GTK 3 and GTK 4 styles in your user data directory under the name `Gruvbox-Retro-hypr-arch-vm`. It selects that theme for GTK apps such as `pavucontrol` and sets the desktop color preference to `prefer-dark` for apps that provide their own dark palette. Close and reopen the mixer after running setup. To check the active preferences, run:
 
@@ -146,11 +148,8 @@ Right-click the Waybar speaker for **PulseAudio Volume Control** (`pavucontrol`)
 
 Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network status to edit connections. Use **Bluetooth Manager** (Blueman) to pair devices. In virt-manager, pass a Bluetooth adapter through to the guest before pairing. Check `bluetoothctl list` for a visible controller.
 
-**Super+E** opens Dolphin. Ark handles archives and Dolphin can preview media files. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
+**Super+E** opens Thunar. Press **F3** to toggle split view and browse a different folder in each pane. Thunar is the default for opening folders. Ark handles archives. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
 
-For dark file labels on a dark background, press **Ctrl+M** if the menu bar is hidden and select **Settings → Window Color Scheme → Gruvbox Retro** in Dolphin. Choose **Default** there to return to the system palette.
-
-For further diagnosis, leave Dolphin open and run `./scripts/check-dolphin-theme.sh` from the checkout in Kitty. It checks the KDE palette, Kvantum theme, and running Dolphin environment and saves a shareable text report in your home folder.
 
 ### Update an existing checkout
 

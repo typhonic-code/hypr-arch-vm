@@ -25,7 +25,6 @@ ttf-dejavu
 noto-fonts-emoji
 
 # Application appearance
-kconfig
 kvantum
 kvantum-qt5
 qt6ct
@@ -58,10 +57,8 @@ bluez-utils
 blueman
 
 # File manager, archives, previews and removable media
-dolphin
+thunar
 ark
 unzip
-kio-extras
-ffmpegthumbs
 udiskie
 udisks2

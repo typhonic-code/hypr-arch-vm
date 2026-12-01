@@ -40,7 +40,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
-    hl.exec_cmd("udiskie --no-automount --smart-tray --appindicator --file-manager dolphin")
+    hl.exec_cmd("udiskie --no-automount --smart-tray --appindicator --file-manager thunar")
     hl.exec_cmd("dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprpolkitagent.service hypr-arch-wallpaper.service")
 end)
 
@@ -59,7 +59,7 @@ bind("SUPER + SHIFT + E", hl.dsp.exit(), "Exit session")
 
 bind("SUPER + slash", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/shortcut-help.py"]]), "Show keyboard shortcuts")
 bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("nwg-displays"), "Open display settings")
-bind("SUPER + E", hl.dsp.exec_cmd("dolphin"), "Open file manager")
+bind("SUPER + E", hl.dsp.exec_cmd("thunar"), "Open file manager")
 
 local capture = [["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/screenshot.sh" ]]
 bind("SUPER + P", hl.dsp.exec_cmd(capture .. "region"), "Capture a region to file and clipboard")
