@@ -1,13 +1,12 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 """Waybar session menu using HyDE's Style 1 tiles on a Wayland overlay."""
-import json
 import os
 from pathlib import Path
 from string import Template
-import subprocess
 
 import gi
 
+gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
 gi.require_version("GtkLayerShell", "0.1")
 from gi.repository import Gdk, Gtk, GtkLayerShell
@@ -23,13 +22,13 @@ def main():
         ("hibernate", "Hibernate", "h", ["systemctl", "hibernate"]),
         ("reboot", "Reboot", "r", ["systemctl", "reboot"]),
     ]
-    monitors = json.loads(subprocess.check_output(["hyprctl", "-j", "monitors"]))
-    monitor = next(m for m in monitors if m["focused"])
-    height = monitor["height"]
-    logical_height = height / monitor["scale"]
-    rounding = json.loads(subprocess.check_output(
-        ["hyprctl", "-j", "getoption", "decoration:rounding"]
-    )).get("int", 3)
+    display = Gdk.Display.get_default()
+    pointer = display.get_default_seat().get_pointer()
+    _, x, y = pointer.get_position()
+    monitor = display.get_monitor_at_point(x, y)
+    logical_height = monitor.get_geometry().height
+    height = logical_height * monitor.get_scale_factor()
+    rounding = 3  # Matches decoration.rounding in hyprland.lua.
     assets = Path(__file__).resolve().parent
     css = Template((assets / "style.css").read_text()).substitute(
         icon_dir=(assets / "icons").as_uri(), fntSize=max(1, height // 50),
@@ -43,6 +42,7 @@ def main():
     window.set_visual(screen.get_rgba_visual())
     Gtk.StyleContext.add_provider_for_screen(screen, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     GtkLayerShell.init_for_window(window)
+    GtkLayerShell.set_monitor(window, monitor)
     GtkLayerShell.set_namespace(window, "waybar-power-menu")
     GtkLayerShell.set_layer(window, GtkLayerShell.Layer.OVERLAY)
     GtkLayerShell.set_keyboard_mode(window, GtkLayerShell.KeyboardMode.EXCLUSIVE)

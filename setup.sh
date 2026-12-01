@@ -101,6 +101,7 @@ configs=(
     waybar/power-menu/menu.py
     waybar/style.css
     kitty/kitty.conf
+    color-schemes/GruvboxRetro.colors
     qt6ct/colors/gruvbox-retro.conf
     Kvantum/kvantum.kvconfig
     Kvantum/GruvboxRetro/GruvboxRetro.kvconfig
@@ -129,6 +130,9 @@ for relative in "${configs[@]}"; do
         relative=starship.toml
     fi
     target=$config_dir/$relative
+    if [[ $relative == color-schemes/* ]]; then
+        target=${XDG_DATA_HOME:-$HOME/.local/share}/$relative
+    fi
     mkdir -p -- "$(dirname -- "$target")"
     if [[ $source_file -ef $target ]]; then
         continue

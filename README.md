@@ -148,7 +148,9 @@ Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network statu
 
 **Super+E** opens Dolphin. Ark handles archives and Dolphin can preview media files. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
 
-If Dolphin’s text is difficult to read, leave Dolphin open and run `./scripts/check-dolphin-theme.sh` from the checkout in Kitty. It checks the KDE palette, Kvantum theme, and running Dolphin environment and saves a shareable text report in your home folder.
+For dark file labels on a dark background, press **Ctrl+M** if the menu bar is hidden and select **Settings → Window Color Scheme → Gruvbox Retro** in Dolphin. Choose **Default** there to return to the system palette.
+
+For further diagnosis, leave Dolphin open and run `./scripts/check-dolphin-theme.sh` from the checkout in Kitty. It checks the KDE palette, Kvantum theme, and running Dolphin environment and saves a shareable text report in your home folder.
 
 ### Update an existing checkout
 
