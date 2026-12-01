@@ -21,7 +21,9 @@ hyprpolkitagent
 ttf-dejavu
 noto-fonts-emoji
 
-# GTK application appearance
+# Application appearance
+kvantum
+kvantum-qt5
 glib2
 dconf
 gsettings-desktop-schemas

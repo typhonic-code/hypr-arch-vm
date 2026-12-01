@@ -99,6 +99,12 @@ configs=(
     waybar/config.jsonc
     waybar/style.css
     kitty/kitty.conf
+    Kvantum/kvantum.kvconfig
+    Kvantum/GruvboxRetro/GruvboxRetro.kvconfig
+    Kvantum/GruvboxRetro/GruvboxRetro.svg
+    rofi/launcher-wall.jpg
+    rofi/launcher.rasi
+    rofi/theme.rasi
     rofi/config.rasi
     dunst/dunstrc.d/50-gruvbox-retro.conf
     zsh/interactive.zsh

@@ -1,3 +1,5 @@
+hl.env("QT_STYLE_OVERRIDE", "kvantum")
+
 local active = {colors = {"rgba(90ceaaff)", "rgba(ecd3a0ff)"}, angle = 45}
 local inactive = {colors = {"rgba(1e8b50d9)", "rgba(50b050d9)"}, angle = 45}
 
@@ -39,7 +41,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("udiskie --no-automount --smart-tray --appindicator --file-manager dolphin")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprpolkitagent.service hypr-arch-wallpaper.service")
+    hl.exec_cmd("dbus-update-activation-environment --systemd QT_STYLE_OVERRIDE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprpolkitagent.service hypr-arch-wallpaper.service")
 end)
 
 local function bind(keys, action, description)
@@ -48,8 +50,8 @@ end
 
 bind("SUPER + Q", hl.dsp.exec_cmd("kitty"), "Open terminal")
 bind("SUPER + T", hl.dsp.exec_cmd("kitty"), "Open terminal")
-bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -show drun"), "Open app launcher")
-bind("SUPER + A", hl.dsp.exec_cmd("rofi -show drun"), "Open app launcher")
+bind("SUPER + SPACE", hl.dsp.exec_cmd([[rofi -show drun -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launcher.rasi"]]), "Open app launcher")
+bind("SUPER + A", hl.dsp.exec_cmd([[rofi -show drun -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launcher.rasi"]]), "Open app launcher")
 bind("SUPER + SHIFT + W", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" pick]]), "Choose wallpaper")
 bind("SUPER + L", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" lock]]), "Lock screen")
 bind("SUPER + SHIFT + Q", hl.dsp.window.close(), "Close focused window")
