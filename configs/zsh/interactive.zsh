@@ -7,6 +7,13 @@ if [[ -z $PROMPT || $PROMPT == '%m%# ' ]]; then
     fi
 fi
 
+if command -v eza >/dev/null; then
+    alias ls='eza'
+    alias la='eza -a'
+    alias ll='eza -lh'
+    alias lla='eza -lah'
+fi
+
 if (( SAVEHIST == 0 )); then
     HISTFILE=${HISTFILE:-${ZDOTDIR:-$HOME}/.zsh_history}
     SAVEHIST=10000

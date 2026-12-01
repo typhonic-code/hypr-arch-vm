@@ -85,7 +85,7 @@ bootstrap_yay() (
 )
 
 step "Desktop packages" "Upgrading Arch and installing the desktop packages with pacman."
-install_list desktop-packages.txt sudo pacman -Syu
+install_list packages/desktop.txt sudo pacman -Syu
 
 step "Desktop configuration" "Applying the Gruvbox Retro desktop settings in $config_dir."
 configs=(
@@ -102,7 +102,7 @@ configs=(
     wofi/style.css
     dunst/dunstrc.d/50-gruvbox-retro.conf
     zsh/interactive.zsh
-    starship.toml
+    starship/starship.toml
 )
 for relative in "${configs[@]}"; do
     if [[ ! -f $repo_dir/configs/$relative ]]; then
@@ -113,6 +113,10 @@ done
 linked=0
 for relative in "${configs[@]}"; do
     source_file=$repo_dir/configs/$relative
+    # Starship looks directly under XDG_CONFIG_HOME for its preset.
+    if [[ $relative == starship/starship.toml ]]; then
+        relative=starship.toml
+    fi
     target=$config_dir/$relative
     mkdir -p -- "$(dirname -- "$target")"
     if [[ $source_file -ef $target ]]; then
@@ -172,7 +176,7 @@ step "Network and Bluetooth" "Enabling NetworkManager and BlueZ for the desktop 
 sudo systemctl enable --now NetworkManager.service bluetooth.service
 
 step "Environment packages" "Installing personal applications and tools with pacman."
-install_list environment-packages.txt sudo pacman -S
+install_list packages/environment.txt sudo pacman -S
 
 step "Login shell" "Checking the login shell for your desktop account."
 if command -v zsh >/dev/null; then
@@ -198,11 +202,11 @@ else
 fi
 
 step "AUR packages" "Installing the environment's AUR packages with yay."
-install_list environment-aur-packages.txt yay -S
+install_list packages/environment-aur.txt yay -S
 
 if [[ $with_nvidia == true ]]; then
     step "NVIDIA compute" "Installing CUDA, cuDNN, and the Ollama CUDA backend."
-    install_list nvidia-packages.txt sudo pacman -S
+    install_list packages/nvidia.txt sudo pacman -S
 fi
 printf '\nSetup complete. Reboot and select Hyprland in SDDM.\n'
 printf '  Super+T  Terminal    Super+A  Applications    Super+L  Lock\n'

@@ -1,4 +1,9 @@
 # Command-line utilities
+bat
+eza
+fd
+fzf
+jq
 curl
 wget
 nano

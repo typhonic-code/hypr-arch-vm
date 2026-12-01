@@ -43,10 +43,10 @@ Edit the package lists to choose what each section installs.
 
 | Package list | Contents |
 | --- | --- |
-| `desktop-packages.txt` | Hyprland, Waybar, and the packages used by the desktop config |
-| `environment-packages.txt` | Personal applications and tools from the official Arch repositories |
-| `environment-aur-packages.txt` | Visual Studio Code from the AUR |
-| `nvidia-packages.txt` | CUDA, cuDNN, and the Ollama CUDA backend |
+| `packages/desktop.txt` | Hyprland, Waybar, and the packages used by the desktop config |
+| `packages/environment.txt` | Personal applications and tools from the official Arch repositories |
+| `packages/environment-aur.txt` | Visual Studio Code from the AUR |
+| `packages/nvidia.txt` | CUDA, cuDNN, and the Ollama CUDA backend |
 
 For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
 
@@ -54,7 +54,7 @@ Setup installs Zsh and sets it as the login shell for the account running the sc
 
 Kitty uses **FiraCode Nerd Font Mono** for both terminal text and prompt symbols. After setup, open a new Kitty window and run `fc-match 'FiraCode Nerd Font Mono'` to verify the font match.
 
-The configuration step links the official **Gruvbox Rainbow** preset to `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) and backs up an existing file before replacing it. Setup installs Starship and enables it in interactive Zsh sessions that use the default prompt. Edit `configs/starship.toml` to customize the colors or modules. [Gruvbox Rainbow preset](https://starship.rs/presets/gruvbox-rainbow)
+The configuration step links the official **Gruvbox Rainbow** preset to `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) and backs up an existing file before replacing it. Setup installs Starship and enables it in interactive Zsh sessions that use the default prompt. Edit `configs/starship/starship.toml` to customize the colors or modules. [Gruvbox Rainbow preset](https://starship.rs/presets/gruvbox-rainbow)
 
 If Starship is unavailable, the fallback Zsh prompt shows the last two parts of your current directory. Its prompt mark turns red when a command fails. Setup adds one source line to your interactive `.zshrc` and respects an existing custom prompt. A fresh shell gets tab completion and a persistent history of 10,000 entries.
 
