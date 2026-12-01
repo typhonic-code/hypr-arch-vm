@@ -28,7 +28,7 @@ step "[1/3] Desktop packages" "Upgrading Arch and installing the desktop package
 sudo pacman -Syu --needed "${packages[@]}"
 
 step "[2/3] Desktop configuration" "Applying the Gruvbox Retro desktop settings in $config_dir."
-for relative in hypr/hyprland.lua hypr/gruvbox-retro.jpg waybar/config.jsonc waybar/style.css \
+for relative in hypr/hyprland.lua hypr/wallpaper.sh systemd/user/hypr-arch-wallpaper.service waybar/config.jsonc waybar/style.css \
     kitty/kitty.conf wofi/style.css dunst/dunstrc.d/50-gruvbox-retro.conf; do
     source_file=$repo_dir/configs/$relative
     target=$config_dir/$relative
@@ -51,6 +51,11 @@ for relative in hypr/hyprland.lua hypr/gruvbox-retro.jpg waybar/config.jsonc way
     fi
     ln -sfnT -- "$source_file" "$target"
 done
+old_wallpaper=$config_dir/hypr/gruvbox-retro.jpg
+if [[ -L $old_wallpaper && $(readlink -- "$old_wallpaper") == "$repo_dir/configs/hypr/gruvbox-retro.jpg" ]]; then
+    unlink -- "$old_wallpaper"
+fi
+systemctl --user daemon-reload
 
 step "[3/3] Graphical login" "Enabling SDDM for the next boot."
 sudo systemctl enable sddm.service

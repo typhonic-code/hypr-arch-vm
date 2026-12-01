@@ -35,7 +35,9 @@ Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look f
 
 ### Gruvbox Retro
 
-The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and `wall.jpg` wallpaper. Wofi uses the upstream Rofi colors, and Dunst uses the same palette for notifications. The wallpaper starts with the Hyprland session through `swaybg`. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
+The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Wofi uses the upstream Rofi colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
+
+Press **Super+Shift+W** to browse wallpaper previews in Wofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
 
 ### Workspace shortcuts
 
