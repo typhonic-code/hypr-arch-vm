@@ -30,16 +30,13 @@ check() {
         done
         theme=$(kreadconfig6 --file Kvantum/kvantum.kvconfig --group General --key theme)
         check 'Kvantum theme' "$theme" GruvboxRetro
-        config_dir=${XDG_CONFIG_HOME:-"$HOME/.config"}
-        qt_setting() {
-            kreadconfig6 --file "$config_dir/qt6ct/qt6ct.conf" --group Appearance --key "$1"
-        }
-        for key in style custom_palette color_scheme_path icon_theme; do
-            printf 'INFO   qt6ct %s = %s\n' "$key" "$(qt_setting "$key")"
-        done
     else
         echo 'CHECK  kreadconfig6 is missing. Unable to read the saved KDE palette.'
     fi
+
+    script_dir=$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")
+    /usr/bin/python3 "$script_dir/qt6ct-settings.py" report "${XDG_CONFIG_HOME:-$HOME/.config}" ||
+        echo 'CHECK  Unable to read qt6ct settings with PyQt6.'
 
     if pid=$(pgrep -n -u "$UID" -x dolphin); then
         if vars=$(tr '\0' '\n' < "/proc/$pid/environ"); then

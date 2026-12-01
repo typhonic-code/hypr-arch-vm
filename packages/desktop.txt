@@ -29,6 +29,7 @@ kconfig
 kvantum
 kvantum-qt5
 qt6ct
+python-pyqt6
 tela-circle-icon-theme-dracula
 glib2
 dconf
