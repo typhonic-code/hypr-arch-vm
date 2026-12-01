@@ -1,0 +1,14 @@
+{
+    "layer": "top",
+    "position": "top",
+    "modules-left": ["hyprland/workspaces"],
+    "modules-right": ["network", "clock"],
+    "network": {
+        "format-ethernet": "{ifname}",
+        "format-wifi": "{essid}",
+        "format-disconnected": "Offline"
+    },
+    "clock": {
+        "format": "{:%a %H:%M}"
+    }
+}

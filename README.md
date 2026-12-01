@@ -1,1 +1,53 @@
 # hypr-arch-vm
+
+A personal Hyprland desktop for Arch Linux. Start with a minimal Arch install, then use this checkout to install and configure the desktop.
+
+## Phase 0 — Install Arch
+
+In `archinstall`, choose the **Minimal** profile, **NetworkManager** for networking, and **PipeWire** for audio. Create a regular user with sudo access. Enter these additional packages:
+
+```text
+git kitty nano base-devel ufw
+```
+
+After reboot, sign in at the console and run `nmcli device status`. Check that your network interface shows as connected. If you use SSH to access this machine, allow your SSH port before enabling the firewall (`sudo ufw allow OpenSSH` for the standard port).
+
+```sh
+sudo ufw enable
+sudo systemctl enable ufw.service
+sudo ufw status
+```
+
+## Phase 1 — Install the desktop
+
+From your regular user account:
+
+```sh
+mkdir -p ~/src
+git clone https://github.com/typhonic-code/hypr-arch-vm.git ~/src/hypr-arch-vm
+cd ~/src/hypr-arch-vm
+./setup.sh
+```
+
+The script upgrades the Arch system, installs the packages in `desktop-packages.txt`, and enables SDDM for the next boot. It links the Hyprland and Waybar files from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
+
+Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+Space**, type **Kitty**, and press Enter to open a terminal through Wofi. **Super+Q** also opens Kitty directly. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
+
+### Bluetooth on future machines
+
+On a machine with a Bluetooth adapter, run the following and use `bluetoothctl list` to check that the controller appears. For a VM, skip this step unless you pass an adapter through to the guest.
+
+```sh
+sudo pacman -S --needed bluez bluez-utils
+sudo systemctl enable --now bluetooth.service
+```
+
+### Update an existing checkout
+
+```sh
+cd ~/src/hypr-arch-vm
+git pull --ff-only
+./setup.sh
+```
+
+Sign out and back in to load the updated desktop configuration. Edits to the linked files are edits to the checkout and can be committed there.

@@ -1,0 +1,10 @@
+hyprland
+sddm
+kitty
+waybar
+wofi
+dunst
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpolkitagent
+ttf-dejavu
