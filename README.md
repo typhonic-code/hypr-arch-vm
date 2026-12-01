@@ -33,6 +33,18 @@ The script upgrades the Arch system, installs the packages in `desktop-packages.
 
 Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+Space**, type **Kitty**, and press Enter to open a terminal through Wofi. **Super+Q** also opens Kitty directly. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
 
+### Workspace shortcuts
+
+These shortcuts use the top number row. Keys **1–9** select workspaces 1–9, and **0** selects workspace 10.
+
+| Shortcut | Action |
+| --- | --- |
+| **Super+number** | Switch to that workspace |
+| **Super+Shift+number** | Move the focused window there and follow it |
+| **Super+Alt+number** | Send the focused window there and stay on the current workspace |
+
+Try **Super+Q** to open Kitty, **Super+Shift+2** to take it to workspace 2, then **Super+1** to return. [HyDE’s upstream bindings](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/key_binds.lua)
+
 ### Bluetooth on future machines
 
 On a machine with a Bluetooth adapter, run the following and use `bluetoothctl list` to check that the controller appears. For a VM, skip this step unless you pass an adapter through to the guest.

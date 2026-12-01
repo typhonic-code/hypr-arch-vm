@@ -11,9 +11,23 @@ config_dir=${XDG_CONFIG_HOME:-"$HOME/.config"}
 state_dir=${XDG_STATE_HOME:-"$HOME/.local/state"}/hypr-arch-vm
 backup_dir=
 
+step() {
+    local heading=$1 detail=$2 color='' reset=''
+    if [[ -t 1 && ${TERM:-dumb} != dumb && -z ${NO_COLOR:-} ]]; then
+        color=$'\e[1;36m'
+        reset=$'\e[0m'
+    fi
+    printf '\n%s%s%s\n  %s\n' "$color" "$heading" "$reset" "$detail"
+    if [[ -t 1 ]]; then
+        sleep 0.7
+    fi
+}
+
 mapfile -t packages < "$repo_dir/desktop-packages.txt"
+step "[1/3] Desktop packages" "Upgrading Arch and installing the desktop packages with pacman."
 sudo pacman -Syu --needed "${packages[@]}"
 
+step "[2/3] Desktop configuration" "Linking Hyprland and Waybar settings into $config_dir."
 for relative in hypr/hyprland.lua waybar/config.jsonc; do
     source_file=$repo_dir/configs/$relative
     target=$config_dir/$relative
@@ -37,5 +51,6 @@ for relative in hypr/hyprland.lua waybar/config.jsonc; do
     ln -sfnT -- "$source_file" "$target"
 done
 
+step "[3/3] Graphical login" "Enabling SDDM for the next boot."
 sudo systemctl enable sddm.service
-echo "Setup complete. Reboot and select Hyprland in SDDM."
+printf '\nSetup complete. Reboot and select Hyprland in SDDM.\n'
