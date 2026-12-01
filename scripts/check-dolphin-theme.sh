@@ -34,9 +34,9 @@ check() {
         qt_setting() {
             kreadconfig6 --file "$config_dir/qt6ct/qt6ct.conf" --group Appearance --key "$1"
         }
-        check 'Qt 6 style' "$(qt_setting style)" kvantum
-        check 'Qt 6 custom palette' "$(qt_setting custom_palette)" true
-        check 'Qt 6 palette file' "$(qt_setting color_scheme_path)" "$config_dir/qt6ct/colors/gruvbox-retro.conf"
+        for key in style custom_palette color_scheme_path icon_theme; do
+            printf 'INFO   qt6ct %s = %s\n' "$key" "$(qt_setting "$key")"
+        done
     else
         echo 'CHECK  kreadconfig6 is missing. Unable to read the saved KDE palette.'
     fi
@@ -44,9 +44,20 @@ check() {
     if pid=$(pgrep -n -u "$UID" -x dolphin); then
         if vars=$(tr '\0' '\n' < "/proc/$pid/environ"); then
             style=$(sed -n 's/^QT_STYLE_OVERRIDE=//p' <<< "$vars")
-            check 'Running Dolphin QT_STYLE_OVERRIDE' "$style" kvantum
+            if [[ -n $style ]]; then
+                printf 'CHECK  QT_STYLE_OVERRIDE=%s can override the qt6ct style\n' "$style"
+            else
+                echo 'OK     No forced Qt widget style'
+            fi
             platform=$(sed -n 's/^QT_QPA_PLATFORMTHEME=//p' <<< "$vars")
             check 'Running Dolphin QT_QPA_PLATFORMTHEME' "$platform" qt6ct
+            if [[ -r /proc/$pid/maps ]]; then
+                if grep -Fq '/platformthemes/libqt6ct.so' "/proc/$pid/maps"; then
+                    echo 'OK     Dolphin loaded the qt6ct platform plugin'
+                else
+                    echo 'CHECK  qt6ct platform plugin not found in Dolphin process maps'
+                fi
+            fi
             sed -n '/^QT_QUICK_CONTROLS_STYLE=/p'  <<< "$vars"
         else
             echo 'CHECK  Could not read the running Dolphin environment. Reopen Dolphin and retry.'

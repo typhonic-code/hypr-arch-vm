@@ -72,7 +72,7 @@ The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, 
 
 Setup installs HyDE’s bundled `Gruvbox-Plus-Dark` icons for GTK apps and KDE apps such as Dolphin. Rofi’s app launcher uses `Tela-circle-dracula` from the official Arch Extra package `tela-circle-icon-theme-dracula`.
 
-The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list. Hyprland selects the bundled HyDE Gruvbox Retro Kvantum theme for Qt 5 and Qt 6 widget applications, including Dolphin. For Qt 6, setup selects Kvantum in qt6ct and applies the bundled gruvbox-retro color scheme. Log out and back in after setup to apply the Qt session settings.
+The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list. Hyprland selects qt6ct for Qt 6 applications. Setup supplies Kvantum and the gruvbox-retro palette as defaults, and keeps choices you save in qt6ct. Log out and back in after changing the session settings.
 
 Setup also installs HyDE’s GTK 3 and GTK 4 styles in your user data directory under the name `Gruvbox-Retro-hypr-arch-vm`. It selects that theme for GTK apps such as `pavucontrol` and sets the desktop color preference to `prefer-dark` for apps that provide their own dark palette. Close and reopen the mixer after running setup. To check the active preferences, run:
 
@@ -101,7 +101,7 @@ The next graphical login uses the new theme. If a previous SDDM customization st
 
 The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
 
-The far-right power button follows HyDE layout 11. Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with shutdown and reboot submenus. Press **Esc** to cancel. Hibernate and reboot to UEFI depend on machine support.
+The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with shutdown and reboot submenus. Press **Esc** to cancel. Hibernate and reboot to UEFI depend on machine support.
 
 Press **Super+L** or click the padlock to lock the session immediately. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
 

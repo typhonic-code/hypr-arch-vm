@@ -7,6 +7,9 @@ qt6-svg
 kitty
 ttf-firacode-nerd
 waybar
+gtk3
+gtk-layer-shell
+python-gobject
 nwg-displays
 brightnessctl
 wireplumber

@@ -98,7 +98,7 @@ configs=(
     systemd/user/hypr-arch-wallpaper.service
     waybar/config.jsonc
     waybar/power.xml
-    waybar/power-menu.sh
+    waybar/power-menu/menu.py
     waybar/style.css
     kitty/kitty.conf
     qt6ct/colors/gruvbox-retro.conf
@@ -108,8 +108,8 @@ configs=(
     rofi/launcher-wall.jpg
     rofi/launcher.rasi
     rofi/theme.rasi
-    rofi/power-icons/{lock,logout,suspend,shutdown,hibernate,reboot}.png
-    rofi/power.rasi
+    waybar/power-menu/icons/{lock,logout,suspend,shutdown,hibernate,reboot}.png
+    waybar/power-menu/style.css
     rofi/config.rasi
     dunst/dunstrc.d/50-gruvbox-retro.conf
     zsh/interactive.zsh
@@ -176,10 +176,16 @@ tar -xzf "$repo_dir/themes/Icon_Gruvbox.tar.gz" -C "$icon_dir" \
 gsettings set org.gnome.desktop.interface icon-theme Gruvbox-Plus-Dark
 # qt6ct reads an absolute palette path from its Appearance settings.
 qt6ct_config=$config_dir/qt6ct/qt6ct.conf
-kwriteconfig6 --file "$qt6ct_config" --group Appearance --key style kvantum
-kwriteconfig6 --file "$qt6ct_config" --group Appearance --key color_scheme_path "$config_dir/qt6ct/colors/gruvbox-retro.conf"
-kwriteconfig6 --file "$qt6ct_config" --group Appearance --key custom_palette true
-kwriteconfig6 --file "$qt6ct_config" --group Appearance --key icon_theme Gruvbox-Plus-Dark
+# Seed missing preferences and keep choices saved with qt6ct's Apply button.
+qt6ct_default() {
+    if [[ $(kreadconfig6 --file "$qt6ct_config" --group Appearance --key "$1" --default __missing__) == __missing__ ]]; then
+        kwriteconfig6 --file "$qt6ct_config" --group Appearance --key "$1" "$2"
+    fi
+}
+qt6ct_default style kvantum
+qt6ct_default color_scheme_path "$config_dir/qt6ct/colors/gruvbox-retro.conf"
+qt6ct_default custom_palette true
+qt6ct_default icon_theme Gruvbox-Plus-Dark
 kwriteconfig6 --file kdeglobals --group Icons --key Theme Gruvbox-Plus-Dark
 # Dolphin reads KDE color roles for file labels and panels alongside its Qt style.
 set_kde_colors() {
