@@ -11,7 +11,7 @@
     },
     "group/center": {
         "orientation": "horizontal",
-        "modules": ["idle_inhibitor", "clock", "custom/lock"]
+        "modules": ["idle_inhibitor", "clock", "custom/shortcuts", "custom/lock"]
     },
     "group/right": {
         "orientation": "horizontal",
@@ -38,7 +38,17 @@
         "tooltip-format": "Lock screen (Super+L)",
         "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh\" lock"
     },
-    "backlight": {"format": " {percent}%"},
+    "custom/shortcuts": {
+        "format": "",
+        "tooltip-format": "Keyboard shortcuts (Super+/)",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/shortcut-help.py\""
+    },
+    "backlight": {
+        "format": " {percent}%",
+        "on-click": "nwg-displays",
+        "on-scroll-up": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" up",
+        "on-scroll-down": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" down"
+    },
     "tray": {"spacing": 5, "icon-size": 16},
     "network": {
         "format-ethernet": "",

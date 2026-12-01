@@ -92,6 +92,8 @@ configs=(
     hypr/hyprland.lua
     hypr/hyprlock.conf
     hypr/wallpaper.sh
+    hypr/brightness.sh
+    hypr/shortcut-help.py
     systemd/user/hypr-arch-wallpaper.service
     waybar/config.jsonc
     waybar/style.css
@@ -131,12 +133,26 @@ for relative in "${configs[@]}"; do
 done
 printf '  Linked %d files. %d already in place.\n' "$linked" "$((${#configs[@]} - linked))"
 old_wallpaper=$config_dir/hypr/gruvbox-retro.jpg
+# nwg-displays backs up this file before asking the user to confirm a layout.
+# Give its first change a nonempty default to restore on cancellation.
+monitor_config=$config_dir/hypr/monitors.lua
+if [[ ! -e $monitor_config && ! -L $monitor_config ]]; then
+    printf '%s\n' '-- Monitor layout managed locally by nwg-displays.' > "$monitor_config"
+fi
 if [[ -L $old_wallpaper && $(readlink -- "$old_wallpaper") == "$repo_dir/configs/hypr/gruvbox-retro.jpg" ]]; then
     unlink -- "$old_wallpaper"
 fi
 systemctl --user daemon-reload
 
-step "Graphical login" "Enabling SDDM for the next boot."
+step "Graphical login" "Installing HyDE’s Corners greeter with Gruvbox Retro colors and enabling SDDM."
+theme_dir=/usr/share/sddm/themes/gruvbox-retro
+theme_source=$repo_dir/sddm/gruvbox-retro
+sudo install -d -m 0755 "$theme_dir" "$theme_dir/components" "$theme_dir/icons"
+sudo install -m 0644 "$theme_source"/components/*.qml "$theme_dir/components/"
+sudo install -m 0644 "$theme_source"/icons/*.svg "$theme_dir/icons/"
+sudo install -m 0644 "$theme_source"/{Main.qml,metadata.desktop,theme.conf,LICENSE} \
+    "$repo_dir/configs/hypr/wallpapers/misty_forest.jpg" "$theme_dir/"
+sudo install -Dm644 "$repo_dir/sddm/90-hypr-arch-vm.conf" /etc/sddm.conf.d/90-hypr-arch-vm.conf
 sudo systemctl enable sddm.service
 
 step "Environment packages" "Installing personal applications and tools with pacman."

@@ -33,7 +33,7 @@ The default run has six numbered blocks. Run `./setup.sh --help` to see the inst
 
 1. Upgrade Arch and install the desktop packages.
 2. Link the Gruvbox Retro configuration, backing up existing files when needed.
-3. Enable SDDM for graphical login on the next boot.
+3. Install the Gruvbox Retro greeter and enable SDDM for graphical login on the next boot.
 4. Install your personal applications and tools.
 5. Set Zsh as your login shell.
 6. Install the packages in your AUR list.
@@ -63,6 +63,18 @@ The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, 
 
 Press **Super+Shift+W** to browse wallpaper previews in Wofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
 
+### Login screen
+
+SDDM uses **Corners**, the greeter bundled by HyDE. Its clock sits at the top right, the user and password fields at the bottom right, and the session and power menus at the bottom left. This copy uses Qt 6, Gruvbox Retro colors, and the theme’s Misty Forest wallpaper. The installer copies the greeter into `/usr/share/sddm/themes/gruvbox-retro/` so it is available before anyone signs in. [HyDE’s Corners source archive](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Source/arcs/Sddm_Corners.tar.gz)
+
+To preview the installed theme from a terminal inside your desktop, run:
+
+```sh
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/gruvbox-retro
+```
+
+The next graphical login uses the new theme. If a previous SDDM customization still appears, check the `[Theme]` section in `/etc/sddm.conf`, which takes precedence over the installer's `/etc/sddm.conf.d/90-hypr-arch-vm.conf`.
+
 ### Waybar and screen lock
 
 The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
@@ -70,6 +82,8 @@ The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps s
 Press **Super+L** or click the padlock to lock the session immediately. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
 
 ### Workspace shortcuts
+
+Press **Super+/** or click the keyboard beside the Waybar clock to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Wofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
 
 These shortcuts use the top number row. Keys **1–9** select workspaces 1–9, and **0** selects workspace 10.
 
@@ -80,6 +94,12 @@ These shortcuts use the top number row. Keys **1–9** select workspaces 1–9, 
 | **Super+Alt+number** | Send the focused window there and stay on the current workspace |
 
 Try **Super+Q** to open Kitty, **Super+Shift+2** to take it to workspace 2, then **Super+1** to return. [HyDE’s upstream bindings](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/key_binds.lua)
+
+### Displays and brightness
+
+Open **Displays Settings** from Wofi or press **Super+Shift+D**. Arrange the outputs, choose resolution and scale, then apply and confirm the layout. Hyprland loads the machine’s `monitors.lua` and optional `workspaces.lua` from its user config directory. You can change the layout in the VM even when it exposes only one output.
+
+On hardware with a backlight, use the brightness keys or scroll over Waybar’s sun indicator. Click the indicator to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
 
 ### Bluetooth on future machines
 
